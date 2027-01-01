@@ -632,7 +632,7 @@
                         } else if (item.media_type === 'video') {
                             portfolioEl.innerHTML += `
                                 <div class="portfolio-item">
-                                    <video controls preload="metadata">
+                                    <video controls preload="metadata"><track kind="captions">
                                         <source src="${escapeHtml(item.media_url)}" type="video/mp4">
                                     </video>
                                 </div>
@@ -659,7 +659,7 @@
                     c.portfolio_videos.forEach(vid => {
                         portfolioEl.innerHTML += `
                             <div class="portfolio-item">
-                                <video controls preload="metadata">
+                                <video controls preload="metadata"><track kind="captions">
                                     <source src="${escapeHtml(vid)}" type="video/mp4">
                                 </video>
                             </div>

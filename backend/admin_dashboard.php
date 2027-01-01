@@ -993,74 +993,74 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
                 modalBody.innerHTML = `
                     <div class="detail-grid">
                         <div class="detail-item">
-                            <label for="comp-status-select">رقم الحرفي</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">رقم الحرفي</strong>
                             <span>${data.craftsman_id || '-'}</span>
                         </div>
                         <div class="detail-item">
-                            <label>الاسم الكامل</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">الاسم الكامل</strong>
                             <span>${data.full_name || '-'}</span>
                         </div>
                         <div class="detail-item">
-                            <label>البريد الإلكتروني</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">البريد الإلكتروني</strong>
                             <span>${data.email || '-'}</span>
                         </div>
                         <div class="detail-item">
-                            <label>رقم الهاتف</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">رقم الهاتف</strong>
                             <span>${data.phone || '-'}</span>
                         </div>
                         <div class="detail-item">
-                            <label>المدينة</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">المدينة</strong>
                             <span>${data.city || '-'}</span>
                         </div>
                         <div class="detail-item">
-                            <label>المهنة</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">المهنة</strong>
                             <span>${data.profession || '-'}</span>
                         </div>
                         <div class="detail-item">
-                            <label>التخصص</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">التخصص</strong>
                             <span>${data.specialization || '-'}</span>
                         </div>
                         <div class="detail-item">
-                            <label>سنوات الخبرة</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">سنوات الخبرة</strong>
                             <span>${data.experience_years || 0} سنوات</span>
                         </div>
                         <div class="detail-item">
-                            <label>مستوى الخبرة</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">مستوى الخبرة</strong>
                             <span>${data.experience_label || '-'}</span>
                         </div>
                         <div class="detail-item">
-                            <label>تاريخ الميلاد</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">تاريخ الميلاد</strong>
                             <span>${data.date_of_birth || '-'}</span>
                         </div>
                         <div class="detail-item">
-                            <label>الجنس</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">الجنس</strong>
                             <span>${genderText[data.gender] || '-'}</span>
                         </div>
                         <div class="detail-item">
-                            <label>التقييم</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">التقييم</strong>
                             <span>${data.rating || 0} / 5 (${data.total_reviews || 0} تقييم)</span>
                         </div>
                         <div class="detail-item">
-                            <label>عدد الأعمال في المعرض</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">عدد الأعمال في المعرض</strong>
                             <span>${data.portfolio_count || 0}</span>
                         </div>
                         <div class="detail-item">
-                            <label>عدد المستندات</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">عدد المستندات</strong>
                             <span>${data.documents_count || 0}</span>
                         </div>
                         <div class="detail-item">
-                            <label>الحالة</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">الحالة</strong>
                             <span class="status-badge status-${data.status}">${statusText[data.status] || data.status}</span>
                         </div>
                         <div class="detail-item">
-                            <label>تاريخ التسجيل</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">تاريخ التسجيل</strong>
                             <span>${data.created_at ? new Date(data.created_at).toLocaleDateString('ar-EG') : '-'}</span>
                         </div>
                     </div>
                     ${data.bio ? `
                     <div style="margin-top: 1rem;">
                         <div class="detail-item">
-                            <label>النبذة الشخصية</label>
+                            <strong style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:4px;">النبذة الشخصية</strong>
                             <p>${data.bio}</p>
                         </div>
                     </div>
@@ -1476,7 +1476,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
                         if (file.file_type === 'image') {
                             evidenceHtml += `<a href="${path}" target="_blank" rel="noopener noreferrer"><img src="${path}" alt="دليل الشكوى" style="width:100%; height:130px; object-fit:cover; border-radius:8px; border:1px solid var(--border);" /></a>`;
                         } else if (file.file_type === 'video') {
-                            evidenceHtml += `<video src="${path}" controls style="width:100%; height:130px; border-radius:8px; border:1px solid var(--border);"></video>`;
+                            evidenceHtml += `<video src="${path}" controls style="width:100%; height:130px; border-radius:8px; border:1px solid var(--border);"><track kind="captions"></video>`;
                         } else {
                             let iconClass = 'fa-file-alt';
                             if (ext === 'pdf') iconClass = 'fa-file-pdf';
@@ -1500,7 +1500,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
                             <p style="margin-bottom:12px;"><strong>تاريخ التقديم:</strong> ${c.created_at}</p>
                             
                             <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:12px; border:1px solid var(--border);">
-                                <label style="display:block; font-weight:700; margin-bottom:6px; color:var(--text);">وصف المشكلة:</label>
+                                <strong style="display:block; font-weight:700; margin-bottom:6px; color:var(--text);">وصف المشكلة:</strong>
                                 <p style="white-space:pre-wrap; line-height:1.6; color:var(--text-muted);">${escapeMessageHtml(c.description)}</p>
                             </div>
                         </div>
@@ -1509,7 +1509,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
                             <h3 style="margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:6px; color:var(--warning);">معالجة الشكوى</h3>
                             
                             <div style="margin-bottom:16px;">
-                                <label style="display:block; font-weight:700; margin-bottom:6px;">تحديث الحالة:</label>
+                                <label for="comp-status-select" style="display:block; font-weight:700; margin-bottom:6px;">تحديث الحالة:</label>
                                 <select id="comp-status-select" class="btn" style="width:100%; text-align:right;">
                                     <option value="pending" ${c.status === 'pending' ? 'selected' : ''}>قيد الانتظار</option>
                                     <option value="under_review" ${c.status === 'under_review' ? 'selected' : ''}>قيد المراجعة</option>
@@ -1527,7 +1527,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
                             </div>
 
                             <div style="border-top:1px solid var(--border); padding-top:16px; margin-top:16px;">
-                                <label style="display:block; font-weight:700; margin-bottom:10px; color:var(--danger);"><i class="fas fa-gavel"></i> الإجراءات العقابية ضد الحرفي:</label>
+                                <strong style="display:block; font-weight:700; margin-bottom:10px; color:var(--danger);"><i class="fas fa-gavel"></i> الإجراءات العقابية ضد الحرفي:</strong>
                                 <p style="font-size:0.82rem; margin-bottom:10px; color:var(--text-muted)">ملاحظة: الإجراء يطبق مباشرة ويعدل نقاط موثوقية الحرفي المعني.</p>
                                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
                                     <button type="button" onclick="enforcePenalty(${c.id}, ${c.artisan_id}, 'warn')" class="btn btn-reject"><i class="fas fa-exclamation-triangle"></i> توجيه إنذار (-5 نقاط)</button>

@@ -162,13 +162,13 @@ function h($val) {
 
         <form id="projectForm" class="creation-form form-grid">
             <div class="form-group full-width">
-                <label class="form-label" data-i18n="cw_proj_title">Titre du Projet</label>
-                <input type="text" name="title" class="form-input" placeholder="Ex: Rénovation complète de la salle de bain" data-i18n-placeholder="cw_proj_title_ph" required>
+                <label for="cw-title" class="form-label" data-i18n="cw_proj_title">Titre du Projet</label>
+                <input id="cw-title" type="text" name="title" class="form-input" placeholder="Ex: Rénovation complète de la salle de bain" data-i18n-placeholder="cw_proj_title_ph" required>
             </div>
             
             <div class="form-group">
-                <label class="form-label" data-i18n="cw_category">Catégorie</label>
-                <select name="category" class="form-input" required>
+                <label for="cw-category" class="form-label" data-i18n="cw_category">Catégorie</label>
+                <select id="cw-category" name="category" class="form-input" required>
                     <option value="" data-i18n="cw_cat_select">Sélectionner une catégorie</option>
                     <option value="نجارة" data-i18n="cw_cat_carpentry">Menuiserie</option>
                     <option value="سباكة" data-i18n="cw_cat_plumb">Plomberie</option>
@@ -180,28 +180,28 @@ function h($val) {
             </div>
             
             <div class="form-group">
-                <label class="form-label"><span data-i18n="cw_budget">Budget Estimé (MAD)</span> <small style="font-weight: normal; color:var(--text-muted);" data-i18n="cw_optional">(Optionnel)</small></label>
-                <input type="number" name="budget" class="form-input" placeholder="Ex: 5000" data-i18n-placeholder="cw_budget_ph">
+                <label for="cw-budget" class="form-label"><span data-i18n="cw_budget">Budget Estimé (MAD)</span> <small style="font-weight: normal; color:var(--text-muted);" data-i18n="cw_optional">(Optionnel)</small></label>
+                <input id="cw-budget" type="number" name="budget" class="form-input" placeholder="Ex: 5000" data-i18n-placeholder="cw_budget_ph">
             </div>
 
             <div class="form-group full-width">
-                <label class="form-label" data-i18n="cw_detail_desc">Description Détaillée</label>
-                <textarea name="description" class="form-input" placeholder="Décrivez votre besoin en détail..." data-i18n-placeholder="cw_detail_desc_ph" required></textarea>
+                <label for="cw-description" class="form-label" data-i18n="cw_detail_desc">Description Détaillée</label>
+                <textarea id="cw-description" name="description" class="form-input" placeholder="Décrivez votre besoin en détail..." data-i18n-placeholder="cw_detail_desc_ph" required></textarea>
             </div>
             
             <div class="form-group">
-                <label class="form-label" data-i18n="cw_city">Ville</label>
-                <input type="text" name="city" class="form-input" placeholder="Ex: Casablanca" data-i18n-placeholder="cw_city_ph" required>
+                <label for="cw-city" class="form-label" data-i18n="cw_city">Ville</label>
+                <input id="cw-city" type="text" name="city" class="form-input" placeholder="Ex: Casablanca" data-i18n-placeholder="cw_city_ph" required>
             </div>
             
             <div class="form-group">
-                <label class="form-label"><span data-i18n="cw_neighborhood">Quartier</span> <small style="font-weight: normal; color:var(--text-muted);" data-i18n="cw_optional">(Optionnel)</small></label>
-                <input type="text" name="neighborhood" class="form-input" placeholder="Ex: Maarif" data-i18n-placeholder="cw_neighborhood_ph">
+                <label for="cw-neighborhood" class="form-label"><span data-i18n="cw_neighborhood">Quartier</span> <small style="font-weight: normal; color:var(--text-muted);" data-i18n="cw_optional">(Optionnel)</small></label>
+                <input id="cw-neighborhood" type="text" name="neighborhood" class="form-input" placeholder="Ex: Maarif" data-i18n-placeholder="cw_neighborhood_ph">
             </div>
             
             <div class="form-group">
-                <label class="form-label" data-i18n="cw_urgency">Urgence</label>
-                <select name="urgency" class="form-input" required>
+                <label for="cw-urgency" class="form-label" data-i18n="cw_urgency">Urgence</label>
+                <select id="cw-urgency" name="urgency" class="form-input" required>
                     <option value="medium" data-i18n="cw_urg_normal">Normale</option>
                     <option value="high" data-i18n="cw_urg_high">Haute (Dès que possible)</option>
                     <option value="urgent" data-i18n="cw_urg_urgent">Urgente (Immédiat)</option>
@@ -210,8 +210,8 @@ function h($val) {
             </div>
             
             <div class="form-group">
-                <label class="form-label"><span data-i18n="cw_date">Date souhaitée</span> <small style="font-weight: normal; color:var(--text-muted);" data-i18n="cw_optional">(Optionnel)</small></label>
-                <input type="date" name="desired_date" class="form-input">
+                <label for="cw-date" class="form-label"><span data-i18n="cw_date">Date souhaitée</span> <small style="font-weight: normal; color:var(--text-muted);" data-i18n="cw_optional">(Optionnel)</small></label>
+                <input id="cw-date" type="date" name="desired_date" class="form-input">
             </div>
             
             <button type="submit" class="btn-submit" id="submitBtn"><i class="fas fa-paper-plane"></i> <span data-i18n="cw_btn_pub">Publier le Projet</span></button>

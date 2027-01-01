@@ -687,9 +687,9 @@ function h($v) {
                         </div>
                     </div>
                     <div class="header-actions">
-                        <button title="مكالمة فيديو"><i class="fa-solid fa-video"></i></button>
-                        <button title="مكالمة صوتية"><i class="fa-solid fa-phone"></i></button>
-                        <button title="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        <button type="button" title="مكالمة فيديو"><i class="fa-solid fa-video"></i></button>
+                        <button type="button" title="مكالمة صوتية"><i class="fa-solid fa-phone"></i></button>
+                        <button type="button" title="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
                         <button type="button" id="chat-fullscreen-btn" onclick="toggleFullscreenChat()" title="تكبير/تصغير">
                             <i class="fa-solid fa-expand"></i><span id="fullscreen-text" style="display:none;"></span>
                         </button>

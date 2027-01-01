@@ -1029,7 +1029,7 @@ if (!in_array($active_section, $allowed_sections, true)) {
                                     <div class="cover">
                                         <?php if ($preview !== ''): ?>
                                             <?php if ($is_video): ?>
-                                                <video controls preload="metadata"><source src="<?php echo h($preview); ?>"></video>
+                                                <video controls preload="metadata"><track kind="captions"><source src="<?php echo h($preview); ?>"></video>
                                             <?php else: ?>
                                                 <img src="<?php echo h($preview); ?>" alt="<?php echo h($item['title'] ?: 'مشروع'); ?>">
                                             <?php endif; ?>
@@ -1109,7 +1109,7 @@ if (!in_array($active_section, $allowed_sections, true)) {
                                 <div class="cover">
                                     <?php if ($preview !== ''): ?>
                                         <?php if ($is_video): ?>
-                                            <video controls preload="metadata"><source src="<?php echo h($preview); ?>"></video>
+                                            <video controls preload="metadata"><track kind="captions"><source src="<?php echo h($preview); ?>"></video>
                                         <?php else: ?>
                                             <img src="<?php echo h($preview); ?>" alt="<?php echo h($item['title'] ?: 'مشروع'); ?>">
                                         <?php endif; ?>
@@ -1176,7 +1176,7 @@ if (!in_array($active_section, $allowed_sections, true)) {
                                 <div class="avatar-upload-controls">
                                     <input id="avatar_file" name="avatar_file" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
                                     <small>الصيغ المسموحة: JPG, PNG, WEBP, GIF. الحجم الأقصى: 3MB.</small>
-                                    <label for="bio" class="check-inline"><input type="checkbox" name="remove_avatar" value="1"> حذف الصورة الحالية</label>
+                                    <label class="check-inline"><input type="checkbox" name="remove_avatar" value="1"> حذف الصورة الحالية</label>
                                 </div>
                             </div>
                             <details class="manual-avatar">
@@ -1653,7 +1653,7 @@ if (!in_array($active_section, $allowed_sections, true)) {
                             let actionButton = '';
                             if (job.my_proposal_id) {
                                 actionButton = `
-                                    <button class="btn" style="background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; cursor:default; width:100%;" disabled>
+                                    <button type="button" class="btn" style="background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; cursor:default; width:100%;" disabled>
                                         <i class="fas fa-check"></i> قدمت عرضاً بالفعل
                                     </button>
                                 `;

@@ -1516,7 +1516,7 @@ function createJobCard(job) {
         <div class="mp-job-footer">
             <div class="mp-client">${escapeHtml(job.client_name || '')}</div>
             <div class="mp-cta">
-                ${job.my_proposal_id ? '<button class="mp-prop-btn" disabled>عرض مقدم</button>' : '<button type="button" class="mp-prop-btn" onclick="openProposal('+job.id+')">تقديم عرض</button>'}
+                ${job.my_proposal_id ? '<button type="button" class="mp-prop-btn" disabled>عرض مقدم</button>' : '<button type="button" class="mp-prop-btn" onclick="openProposal('+job.id+')">تقديم عرض</button>'}
                 <button type="button" class="mp-contact-btn" onclick="contactClient(${job.id})">مراسلة</button>
                 <a class="mp-view-btn" href="backend/job_requests.php?action=detail&id=${job.id}">تفاصيل</a>
             </div>
@@ -2374,10 +2374,10 @@ document.addEventListener('DOMContentLoaded', ()=>{
                     </div><!-- end track -->
 
                     <!-- Side Navigation Buttons -->
-                    <button class="carousel-side-btn prev-btn" id="artisanPrev" aria-label="السابق">
+                    <button type="button" class="carousel-side-btn prev-btn" id="artisanPrev" aria-label="السابق">
                         <i class="fas fa-chevron-right"></i>
                     </button>
-                    <button class="carousel-side-btn next-btn" id="artisanNext" aria-label="التالي">
+                    <button type="button" class="carousel-side-btn next-btn" id="artisanNext" aria-label="التالي">
                         <i class="fas fa-chevron-left"></i>
                     </button>
 

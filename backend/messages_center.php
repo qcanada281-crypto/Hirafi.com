@@ -914,10 +914,10 @@ $back_url = $is_admin ? 'admin_dashboard.php' : 'artisan_dashboard.php';
                         <input type="text" id="searchInput" placeholder="<?php echo $is_admin ? 'بحث عن حرفي...' : 'بحث...'; ?>">
                     </div>
                     <div class="filter-tabs">
-                        <button class="active">الكل</button>
-                        <button>غير مقروء</button>
-                        <button>اليوم</button>
-                        <button>هذا الأسبوع</button>
+                        <button type="button" class="active">الكل</button>
+                        <button type="button">غير مقروء</button>
+                        <button type="button">اليوم</button>
+                        <button type="button">هذا الأسبوع</button>
                     </div>
                 </div>
                 <div class="contacts" id="contactsList">
@@ -950,7 +950,7 @@ $back_url = $is_admin ? 'admin_dashboard.php' : 'artisan_dashboard.php';
                         <input type="file" id="attachmentInput" accept="image/*,application/pdf" hidden>
                     </div>
                     <textarea id="msgInput" placeholder="اكتب رسالة..." disabled></textarea>
-                    <button id="sendBtn" disabled><i class="fas fa-paper-plane"></i></button>
+                    <button type="button" id="sendBtn" disabled><i class="fas fa-paper-plane"></i></button>
                 </div>
             </section>
 
@@ -1010,9 +1010,9 @@ $back_url = $is_admin ? 'admin_dashboard.php' : 'artisan_dashboard.php';
                 <div class="detail-section">
                     <h4>إجراءات سريعة</h4>
                     <div class="detail-actions">
-                        <button><i class="fas fa-user"></i> عرض الملف الشخصي</button>
-                        <button><i class="fas fa-file-export"></i> تصدير المحادثة</button>
-                        <button><i class="fas fa-thumbtack"></i> تثبيت المحادثة</button>
+                        <button type="button"><i class="fas fa-user"></i> عرض الملف الشخصي</button>
+                        <button type="button"><i class="fas fa-file-export"></i> تصدير المحادثة</button>
+                        <button type="button"><i class="fas fa-thumbtack"></i> تثبيت المحادثة</button>
                         <button type="button" class="danger" onclick="deleteConversation()"><i class="fas fa-trash"></i> حذف المحادثة</button>
                     </div>
                 </div>
@@ -1258,9 +1258,9 @@ $back_url = $is_admin ? 'admin_dashboard.php' : 'artisan_dashboard.php';
                         </div>
                     </div>
                     <div class="chat-head-actions">
-                        <button title="مكالمة صوتية"><i class="fas fa-phone"></i></button>
-                        <button title="مكالمة فيديو"><i class="fas fa-video"></i></button>
-                        <button title="المزيد"><i class="fas fa-ellipsis-v"></i></button>
+                        <button type="button" title="مكالمة صوتية"><i class="fas fa-phone"></i></button>
+                        <button type="button" title="مكالمة فيديو"><i class="fas fa-video"></i></button>
+                        <button type="button" title="المزيد"><i class="fas fa-ellipsis-v"></i></button>
                     </div>
                 `;
 
