@@ -111,7 +111,7 @@ class RateLimiter {
      * Generate key for identifier
      */
     private static function getKey($identifier) {
-        return md5($identifier);
+        return hash('sha256', (string)$identifier);
     }
 }
 ?>

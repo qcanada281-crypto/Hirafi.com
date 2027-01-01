@@ -979,7 +979,7 @@ function h($v) {
         } else if (m.message_type === 'video' && m.file_path) {
             body = `<video class="media-img" controls onclick="showPreview(${JSON.stringify(m.file_path)}, 'video', ${JSON.stringify(m.file_name || '')})" src="${m.file_path}"></video>`;
         } else if (m.message_type === 'location' && m.latitude) {
-            body = `<p><i class="fa-solid fa-location-dot"></i> موقع تم مشاركته:<br><a href="https://maps.google.com/?q=${m.latitude},${m.longitude}" target="_blank" style="color:var(--brand-light)">خرائط جوجل</a></p>`;
+            body = `<p><i class="fa-solid fa-location-dot"></i> موقع تم مشاركته:<br><a href="https://maps.google.com/?q=${m.latitude},${m.longitude}" target="_blank" rel="noopener noreferrer" style="color:var(--brand-light)">خرائط جوجل</a></p>`;
         } else if (m.message_type === 'pdf') {
             body = `<a class="file-preview" href="javascript:void(0);" onclick="showPreview(${JSON.stringify(m.file_path)}, 'pdf', ${JSON.stringify(m.file_name || 'ملف PDF')})"><i class="fa-solid fa-file-pdf"></i><span>${escapeHtml(m.file_name || 'ملف PDF')}</span></a>`;
         } else if (m.message_type === 'document') {

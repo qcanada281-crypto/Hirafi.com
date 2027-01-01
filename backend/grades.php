@@ -57,22 +57,40 @@ switch ($action) {
         $status = $_GET['status'] ?? '';
         
         $sql = "SELECT id, craftsman_id, full_name, profession, city, status FROM craftsmen WHERE 1=1";
-        
-        if ($search) {
-            $sql .= " AND (full_name LIKE '%$search%' OR craftsman_id LIKE '%$search%' OR profession LIKE '%$search%')";
+        $params = [];
+        $types = '';
+
+        if ($search !== '') {
+            $like = '%' . $search . '%';
+            $sql .= " AND (full_name LIKE ? OR craftsman_id LIKE ? OR profession LIKE ?)";
+            $params[] = $like;
+            $params[] = $like;
+            $params[] = $like;
+            $types .= 'sss';
         }
-        
-        if ($status) {
-            $sql .= " AND status = '$status'";
+
+        if ($status !== '') {
+            $sql .= " AND status = ?";
+            $params[] = $status;
+            $types .= 's';
         }
-        
+
         $sql .= " ORDER BY full_name ASC LIMIT 50";
-        
-        $result = $conn->query($sql);
+
+        $stmt = $conn->prepare($sql);
+        if (!$stmt) {
+            respond(false, 'خطأ في تجهيز الاستعلام', []);
+        }
+        if ($types !== '') {
+            $stmt->bind_param($types, ...$params);
+        }
+        $stmt->execute();
+        $result = $stmt->get_result();
         $craftsmen = [];
         while ($row = $result->fetch_assoc()) {
             $craftsmen[] = $row;
         }
+        $stmt->close();
         
         respond(true, '', $craftsmen);
         break;

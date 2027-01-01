@@ -179,16 +179,23 @@ try {
         $conn->begin_transaction();
 
         // Accept this proposal
-        $conn->prepare("UPDATE proposals SET status='accepted' WHERE id=? LIMIT 1")
-             ->bind_param("i", $proposal_id) || null;
-        $conn->query("UPDATE proposals SET status='accepted' WHERE id=$proposal_id LIMIT 1");
+        $acc_stmt = $conn->prepare("UPDATE proposals SET status='accepted' WHERE id=? LIMIT 1");
+        $acc_stmt->bind_param("i", $proposal_id);
+        $acc_stmt->execute();
+        $acc_stmt->close();
 
         // Reject others
-        $conn->query("UPDATE proposals SET status='rejected'
-                      WHERE request_id={$prop['request_id']} AND id!=$proposal_id");
+        $req_id_val = (int)$prop['request_id'];
+        $rej_others = $conn->prepare("UPDATE proposals SET status='rejected' WHERE request_id=? AND id!=?");
+        $rej_others->bind_param("ii", $req_id_val, $proposal_id);
+        $rej_others->execute();
+        $rej_others->close();
 
         // Mark request in_progress
-        $conn->query("UPDATE job_requests SET status='in_progress' WHERE id={$prop['request_id']} LIMIT 1");
+        $jr_stmt = $conn->prepare("UPDATE job_requests SET status='in_progress' WHERE id=? LIMIT 1");
+        $jr_stmt->bind_param("i", $req_id_val);
+        $jr_stmt->execute();
+        $jr_stmt->close();
 
         // Create conversation
         $conv = $conn->prepare(
@@ -244,7 +251,10 @@ try {
         $p = $stmt->get_result()->fetch_assoc();
         if (!$p || (int)$p['client_id'] !== $client_id) throw new Exception('غير مصرح');
 
-        $conn->query("UPDATE proposals SET status='rejected' WHERE id=$proposal_id LIMIT 1");
+        $upd_rej = $conn->prepare("UPDATE proposals SET status='rejected' WHERE id=? LIMIT 1");
+        $upd_rej->bind_param("i", $proposal_id);
+        $upd_rej->execute();
+        $upd_rej->close();
 
         push_notif($conn, 'artisan', (int)$p['artisan_id'], 'proposal_rejected',
             'تم رفض عرضك',
@@ -293,7 +303,10 @@ try {
         if (!$p || (int)$p['client_id'] !== $client_id) throw new Exception('غير مصرح');
 
         $new_status = $p['status'] === 'favorite' ? 'pending' : 'favorite';
-        $conn->query("UPDATE proposals SET status='$new_status' WHERE id=$proposal_id LIMIT 1");
+        $fav_stmt = $conn->prepare("UPDATE proposals SET status=? WHERE id=? LIMIT 1");
+        $fav_stmt->bind_param("si", $new_status, $proposal_id);
+        $fav_stmt->execute();
+        $fav_stmt->close();
 
         $response['success']    = true;
         $response['is_favorite']= $new_status === 'favorite';

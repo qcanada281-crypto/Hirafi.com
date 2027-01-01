@@ -251,7 +251,10 @@ try {
         ];
         if (!isset($col_map[$setting])) throw new Exception('الإعداد غير صالح');
         $col = $col_map[$setting];
-        $conn->query("UPDATE conversations SET $col=$value WHERE id=$conv_id LIMIT 1");
+        $set_stmt = $conn->prepare("UPDATE conversations SET {$col}=? WHERE id=? LIMIT 1");
+        $set_stmt->bind_param("ii", $value, $conv_id);
+        $set_stmt->execute();
+        $set_stmt->close();
         $response['success'] = true;
 
     // ======================== SEARCH MESSAGES ========================
@@ -261,12 +264,15 @@ try {
         get_and_verify_conv($conn, $conv_id, $sender_type, $client_id, $artisan_id);
 
         if (mb_strlen($q) < 2) throw new Exception('كلمة البحث قصيرة جداً');
-        $q_esc   = '%' . $conn->real_escape_string($q) . '%';
-        $stmt = $conn->query("SELECT id, sender_type, content, created_at FROM chat_messages
-                              WHERE conversation_id=$conv_id AND content LIKE '$q_esc'
-                              ORDER BY created_at DESC LIMIT 30");
+        $q_like  = '%' . $q . '%';
+        $stmt = $conn->prepare("SELECT id, sender_type, content, created_at FROM chat_messages
+                                WHERE conversation_id=? AND content LIKE ?
+                                ORDER BY created_at DESC LIMIT 30");
+        $stmt->bind_param("is", $conv_id, $q_like);
+        $stmt->execute();
         $response['success'] = true;
-        $response['results'] = $stmt->fetch_all(MYSQLI_ASSOC);
+        $response['results'] = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
 
     } else {
         throw new Exception('الإجراء غير معروف');

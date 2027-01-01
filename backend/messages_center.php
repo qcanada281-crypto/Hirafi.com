@@ -966,7 +966,7 @@ $back_url = $is_admin ? 'admin_dashboard.php' : 'artisan_dashboard.php';
                     
                     <div class="detail-quick-actions" style="margin-top: 15px; display: flex; gap: 10px; justify-content: center; display: none;" id="detailQuickActions">
                         <a href="#" id="callBtn" class="qk-btn" style="background:#E7F3FF; color:#1877F2"><i class="fas fa-phone"></i> اتصال</a>
-                        <a href="#" id="waBtn" class="qk-btn" style="background:#DCFCE7; color:#16A34A" target="_blank"><i class="fab fa-whatsapp"></i> واتساب</a>
+                        <a href="#" id="waBtn" class="qk-btn" style="background:#DCFCE7; color:#16A34A" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> واتساب</a>
                     </div>
                 </div>
                 <div class="detail-section">

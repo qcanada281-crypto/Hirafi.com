@@ -1271,13 +1271,13 @@ if (!in_array($active_section, $allowed_sections, true)) {
                     <table class="premium">
                         <thead>
                             <tr>
-                                <th>الطلب</th>
-                                <th>العميل</th>
-                                <th>السعر المقترح</th>
-                                <th>المدة المقدرة</th>
-                                <th>تاريخ التقديم</th>
-                                <th>حالة العرض</th>
-                                <th>الإجراء</th>
+                                <th scope="col">الطلب</th>
+                                <th scope="col">العميل</th>
+                                <th scope="col">السعر المقترح</th>
+                                <th scope="col">المدة المقدرة</th>
+                                <th scope="col">تاريخ التقديم</th>
+                                <th scope="col">حالة العرض</th>
+                                <th scope="col">الإجراء</th>
                             </tr>
                         </thead>
                         <tbody id="my-proposals-table-body">

@@ -77,12 +77,12 @@ if ($result) {
             <table>
                 <thead>
                     <tr>
-                        <th>المرسل</th>
-                        <th>التواصل</th>
-                        <th>الموضوع/النص</th>
-                        <th>الوقت</th>
-                        <th>الحالة</th>
-                        <th>إجراء</th>
+                        <th scope="col">المرسل</th>
+                        <th scope="col">التواصل</th>
+                        <th scope="col">الموضوع/النص</th>
+                        <th scope="col">الوقت</th>
+                        <th scope="col">الحالة</th>
+                        <th scope="col">إجراء</th>
                     </tr>
                 </thead>
                 <tbody>

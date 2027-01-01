@@ -231,8 +231,8 @@ try {
     // ======================== ADMIN VIEWS ALL COMPLAINTS ========================
     } elseif ($action === 'admin_list' && $is_admin) {
         $status_filter = trim($_GET['status'] ?? '');
-        $where         = $status_filter ? "WHERE comp.status = '$status_filter'" : '';
-        $stmt = $conn->query(
+        $allowed_filters = ['pending','under_review','need_more_info','accepted','rejected','resolved','closed'];
+        $base_sql =
             "SELECT comp.id, comp.complaint_type, comp.description, comp.status, comp.admin_notes,
                     comp.damage_amount, comp.incident_date, comp.created_at, comp.penalty_applied,
                     cl.full_name as client_name, cl.email as client_email,
@@ -243,12 +243,20 @@ try {
                     (SELECT COUNT(*) FROM complaints c2 WHERE c2.artisan_id = comp.artisan_id) as total_complaints
              FROM complaints comp
              JOIN clients cl ON cl.id = comp.client_id
-             JOIN craftsmen cr ON cr.id = comp.artisan_id
-             $where
-             ORDER BY comp.created_at DESC"
-        );
-        $response['success']    = true;
-        $response['complaints'] = $stmt->fetch_all(MYSQLI_ASSOC);
+             JOIN craftsmen cr ON cr.id = comp.artisan_id";
+
+        if ($status_filter !== '' && in_array($status_filter, $allowed_filters, true)) {
+            $stmt = $conn->prepare($base_sql . " WHERE comp.status = ? ORDER BY comp.created_at DESC");
+            $stmt->bind_param("s", $status_filter);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            $response['complaints'] = $result->fetch_all(MYSQLI_ASSOC);
+            $stmt->close();
+        } else {
+            $result = $conn->query($base_sql . " ORDER BY comp.created_at DESC");
+            $response['complaints'] = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
+        }
+        $response['success'] = true;
 
     // ======================== ADMIN UPDATES STATUS ========================
     } elseif ($action === 'admin_update_status' && $is_admin) {
@@ -260,10 +268,17 @@ try {
 
         if (!in_array($new_status, $allowed_statuses)) throw new Exception('الحالة غير صالحة');
 
-        $conn->query("UPDATE complaints SET status='$new_status', admin_notes='".addslashes($admin_notes)."', updated_at=NOW() WHERE id=$complaint_id LIMIT 1");
+        $upd_stmt = $conn->prepare("UPDATE complaints SET status=?, admin_notes=?, updated_at=NOW() WHERE id=? LIMIT 1");
+        $upd_stmt->bind_param("ssi", $new_status, $admin_notes, $complaint_id);
+        $upd_stmt->execute();
+        $upd_stmt->close();
 
         // Get complaint info for notifications
-        $info = $conn->query("SELECT client_id, artisan_id FROM complaints WHERE id=$complaint_id")->fetch_assoc();
+        $info_stmt = $conn->prepare("SELECT client_id, artisan_id FROM complaints WHERE id=? LIMIT 1");
+        $info_stmt->bind_param("i", $complaint_id);
+        $info_stmt->execute();
+        $info = $info_stmt->get_result()->fetch_assoc();
+        $info_stmt->close();
         if ($info) {
             if ($new_status === 'accepted' || $new_status === 'resolved') {
                 push_notif_c($conn, 'client', (int)$info['client_id'], 'complaint_resolved', '✅ تم قبول شكواك', 'تمت مراجعة شكواك وقبولها من قِبل الإدارة', '');
@@ -324,7 +339,10 @@ try {
                 $conn->query("UPDATE complaints SET penalty_applied='delete_account', status='resolved' WHERE id=$complaint_id LIMIT 1");
                 break;
             case 'close': case 'reject':
-                $conn->query("UPDATE complaints SET status='$penalty', penalty_applied='$penalty' WHERE id=$complaint_id LIMIT 1");
+                $pen_stmt = $conn->prepare("UPDATE complaints SET status=?, penalty_applied=? WHERE id=? LIMIT 1");
+                $pen_stmt->bind_param("ssi", $penalty, $penalty, $complaint_id);
+                $pen_stmt->execute();
+                $pen_stmt->close();
                 break;
             case 'request_explanation':
                 push_notif_c($conn, 'artisan', $artisan_id_a, 'explanation_needed', '📋 الإدارة تطلب توضيحاً',

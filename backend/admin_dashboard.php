@@ -815,15 +815,15 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
             <table class="premium">
                 <thead>
                     <tr>
-                        <th>الرقم <i class="fas fa-sort" style="opacity:.5;margin-inline-start:6px"></i></th>
-                        <th>الاسم <i class="fas fa-sort" style="opacity:.5;margin-inline-start:6px"></i></th>
-                        <th>البريد الإلكتروني</th>
-                        <th>الهاتف</th>
-                        <th>المدينة</th>
-                        <th>المهنة</th>
-                        <th>الحالة</th>
-                        <th>تاريخ التسجيل</th>
-                        <th>الإجراءات</th>
+                        <th scope="col">الرقم <i class="fas fa-sort" style="opacity:.5;margin-inline-start:6px"></i></th>
+                        <th scope="col">الاسم <i class="fas fa-sort" style="opacity:.5;margin-inline-start:6px"></i></th>
+                        <th scope="col">البريد الإلكتروني</th>
+                        <th scope="col">الهاتف</th>
+                        <th scope="col">المدينة</th>
+                        <th scope="col">المهنة</th>
+                        <th scope="col">الحالة</th>
+                        <th scope="col">تاريخ التسجيل</th>
+                        <th scope="col">الإجراءات</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -927,13 +927,13 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
                 <table class="premium">
                     <thead>
                         <tr>
-                            <th>الرقم</th>
-                            <th>العميل</th>
-                            <th>الحرفي</th>
-                            <th>نوع الشكوى</th>
-                            <th>التاريخ</th>
-                            <th>الحالة</th>
-                            <th>الإجراءات</th>
+                            <th scope="col">الرقم</th>
+                            <th scope="col">العميل</th>
+                            <th scope="col">الحرفي</th>
+                            <th scope="col">نوع الشكوى</th>
+                            <th scope="col">التاريخ</th>
+                            <th scope="col">الحالة</th>
+                            <th scope="col">الإجراءات</th>
                         </tr>
                     </thead>
                     <tbody id="complaints-table-body">
@@ -1474,14 +1474,14 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
                         const path = '../' + file.file_path; // fixed relative location
                         const ext = file.file_path.split('.').pop().toLowerCase();
                         if (file.file_type === 'image') {
-                            evidenceHtml += `<a href="${path}" target="_blank"><img src="${path}" style="width:100%; height:130px; object-fit:cover; border-radius:8px; border:1px solid var(--border);" /></a>`;
+                            evidenceHtml += `<a href="${path}" target="_blank" rel="noopener noreferrer"><img src="${path}" alt="دليل الشكوى" style="width:100%; height:130px; object-fit:cover; border-radius:8px; border:1px solid var(--border);" /></a>`;
                         } else if (file.file_type === 'video') {
                             evidenceHtml += `<video src="${path}" controls style="width:100%; height:130px; border-radius:8px; border:1px solid var(--border);"></video>`;
                         } else {
                             let iconClass = 'fa-file-alt';
                             if (ext === 'pdf') iconClass = 'fa-file-pdf';
                             else if (ext === 'pptx' || ext === 'ppt') iconClass = 'fa-file-powerpoint';
-                            evidenceHtml += `<a href="${path}" target="_blank" class="btn" style="text-align:center; height:130px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px; white-space:normal; line-height:1.2; overflow:hidden;"><i class="fas ${iconClass} fa-2x"></i><small style="word-break:break-all;">عرض المستند</small></a>`;
+                            evidenceHtml += `<a href="${path}" target="_blank" rel="noopener noreferrer" class="btn" style="text-align:center; height:130px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px; white-space:normal; line-height:1.2; overflow:hidden;"><i class="fas ${iconClass} fa-2x"></i><small style="word-break:break-all;">عرض المستند</small></a>`;
                         }
                     });
                     evidenceHtml += '</div>';
