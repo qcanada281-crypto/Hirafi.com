@@ -1,5 +1,4 @@
 <?php
-session_start();
 header('Content-Type: application/json');
 require_once 'config.php';
 /** @var mysqli $conn */

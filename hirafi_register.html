@@ -7,7 +7,7 @@
     <meta name="description" content="انضم إلى شبكة الحرفيين المغاربة وأنشئ ملفك الشخصي الاحترافي">
 
     <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous">
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -396,6 +396,10 @@
         .input-group:focus-within {
             border-color: #3a7c42;
             box-shadow: 0 0 0 3px rgba(58, 124, 66, 0.1);
+        }
+
+        .input-group:has(input[aria-invalid="true"]) {
+            border-color: var(--danger-color);
         }
 
         .icon-left {
@@ -1272,10 +1276,11 @@
             // التحقق من تطابق كلمة المرور في الخطوة 2
             if (currentStep === 2) {
                 const password = document.getElementById('password').value;
-                const confirmPassword = document.getElementById('confirmPassword').value;
-                
-                if (password && password !== confirmPassword) {
-                    document.getElementById('confirmPassword').style.borderColor = 'var(--danger-color)';
+                const confirmation = document.getElementById('confirmPassword');
+                const mismatch = password !== '' && password !== confirmation.value;
+                confirmation.setAttribute('aria-invalid', String(mismatch || !confirmation.value));
+
+                if (mismatch) {
                     alert('كلمة المرور غير متطابقة');
                     isValid = false;
                 }
@@ -1333,15 +1338,24 @@
             
             // قوة كلمة المرور
             const passwordInput = document.getElementById('password');
-            if (passwordInput) {
-                passwordInput.addEventListener('input', checkPasswordStrength);
-            }
+            const confirmation = document.getElementById('confirmPassword');
+            if (!passwordInput || !confirmation) return;
+
+            passwordInput.addEventListener('input', checkPasswordStrength);
+            const clearMismatch = () => {
+                if (confirmation.value && confirmation.value === passwordInput.value) {
+                    confirmation.removeAttribute('aria-invalid');
+                }
+            };
+            passwordInput.addEventListener('input', clearMismatch);
+            confirmation.addEventListener('input', clearMismatch);
         }
 
         // إنشاء رقم حرفي
         function generateCraftsmenID() {
             const prefix = 'CRAFT';
-            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const [value] = crypto.getRandomValues(new Uint32Array(1));
+            const randomNum = 1000 + Math.floor(value * 9000 / (2 ** 32));
             const year = new Date().getFullYear().toString().slice(-2);
             const craftsmenID = `${prefix}${year}${randomNum}`;
             

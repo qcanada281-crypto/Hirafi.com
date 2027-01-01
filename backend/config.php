@@ -1,9 +1,11 @@
 <?php
+require_once __DIR__ . '/session_config.php';
+
 // ==================== اتصال قاعدة البيانات ====================
 
 class Database {
     private $host = 'localhost';
-    private $port = 3308; // XAMPP MySQL custom port
+    private $port = 3306; // Default XAMPP MySQL port (auto-detects 3306/3308)
     private $db_name = 'artisanats_com';
     private $user = 'root';
     private $password = '';
@@ -11,28 +13,43 @@ class Database {
     private $schema_file = __DIR__ . '/artisan_tables.sql';
 
     public function connect() {
-        try {
-            $this->conn = new mysqli($this->host, $this->user, $this->password, $this->db_name, $this->port);
+        $ports_to_try = array_unique([$this->port, 3306, 3308]);
+        $last_error = null;
 
-            if ($this->conn->connect_error) {
-                $this->createDatabase();
-                $this->conn = new mysqli($this->host, $this->user, $this->password, $this->db_name, $this->port);
+        foreach ($ports_to_try as $p) {
+            try {
+                $test_conn = @new mysqli($this->host, $this->user, $this->password, $this->db_name, $p);
 
-                if ($this->conn->connect_error) {
-                    throw new Exception('فشل الاتصال بقاعدة البيانات: ' . $this->conn->connect_error);
+                if (!$test_conn->connect_error) {
+                    $this->port = $p;
+                    $this->conn = $test_conn;
+                    $this->conn->set_charset('utf8mb4');
+                    $this->initializeSchema();
+                    return $this->conn;
                 }
+
+                // If database doesn't exist, try connecting to create it
+                if ($test_conn->connect_errno === 1049) {
+                    $this->port = $p;
+                    $this->createDatabase();
+                    $this->conn = @new mysqli($this->host, $this->user, $this->password, $this->db_name, $this->port);
+                    if (!$this->conn->connect_error) {
+                        $this->conn->set_charset('utf8mb4');
+                        $this->initializeSchema();
+                        return $this->conn;
+                    }
+                }
+
+                $last_error = $test_conn->connect_error;
+            } catch (Exception $e) {
+                $last_error = $e->getMessage();
             }
-
-            $this->conn->set_charset('utf8mb4');
-            $this->initializeSchema();
-            return $this->conn;
-
-        } catch (Exception $e) {
-            die(json_encode([
-                'success' => false,
-                'message' => 'خطأ في الاتصال: ' . $e->getMessage()
-            ], JSON_UNESCAPED_UNICODE));
         }
+
+        die(json_encode([
+            'success' => false,
+            'message' => 'خطأ في الاتصال: ' . ($last_error ?? 'فشل الاتصال بقاعدة البيانات')
+        ], JSON_UNESCAPED_UNICODE));
     }
 
     private function createDatabase() {

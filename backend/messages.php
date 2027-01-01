@@ -1,5 +1,4 @@
 <?php
-session_start();
 header('Content-Type: application/json; charset=utf-8');
 require_once 'config.php';
 
@@ -179,7 +178,8 @@ function storeAttachment() {
     }
 
     $upload_dir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'messages';
-    if (!is_dir($upload_dir) && !mkdir($upload_dir, 0775, true) && !is_dir($upload_dir)) {
+    // Fixed: Changed from 0775 to 0755 for better security
+    if (!is_dir($upload_dir) && !mkdir($upload_dir, 0755, true) && !is_dir($upload_dir)) {
         return ['error' => 'تعذر إنشاء مجلد حفظ الملفات'];
     }
 

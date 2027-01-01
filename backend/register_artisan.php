@@ -23,7 +23,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     
     // 3. إنشاء رقم حرفي فريد
-    $craft_number = 'CRAFT' . rand(100000, 999999);
+    $numberCheck = $conn->prepare("SELECT 1 FROM artisans WHERE craft_number = ? LIMIT 1");
+    $maxAttempts = 10;
+    for ($attempt = 0; $attempt < $maxAttempts; $attempt++) {
+        $craft_number = 'CRAFT' . random_int(100000, 999999);
+        $numberCheck->bind_param('s', $craft_number);
+        $numberCheck->execute();
+        if ($numberCheck->get_result()->num_rows === 0) {
+            break;
+        }
+    }
+    $numberCheck->close();
+    if ($attempt === $maxAttempts) {
+        die("تعذر إنشاء رقم حرفي فريد");
+    }
     
     // 4. معالجة الصورة الشخصية
     $profile_image = '';
@@ -47,9 +60,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     // 6. إنشاء مجلدات للحرفي
     $artisan_dir = "../uploads/artisans/$craft_number/";
-    mkdir($artisan_dir . 'portfolio', 0777, true);
-    mkdir($artisan_dir . 'videos', 0777, true);
-    mkdir($artisan_dir . 'certificates', 0777, true);
+    // Fixed: Changed from 0777 to 0755 for better security
+    mkdir($artisan_dir . 'portfolio', 0755, true);
+    mkdir($artisan_dir . 'videos', 0755, true);
+    mkdir($artisan_dir . 'certificates', 0755, true);
     
     // 7. معالجة الصور (portfolio)
     if (!empty($_FILES['portfolio_images']['name'][0])) {

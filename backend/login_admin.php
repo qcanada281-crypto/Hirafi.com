@@ -1,10 +1,20 @@
 <?php
 // ==================== ADMIN LOGIN ====================
 
-header('Content-Type: application/json; charset=utf-8');
-session_start();
+// Disable error display, log errors instead
+error_reporting(E_ALL);
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
 
-require_once 'config.php';
+header('Content-Type: application/json; charset=utf-8');
+
+try {
+    require_once 'config.php';
+    require_once 'rate_limiter.php';
+} catch (Exception $e) {
+    echo json_encode(['success' => false, 'message' => 'خطأ في تحميل الملفات المطلوبة: ' . $e->getMessage()], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
 $response = ['success' => false, 'message' => 'بيانات الدخول غير صحيحة'];
 
@@ -23,6 +33,13 @@ try {
         throw new Exception('البريد الإلكتروني وكلمة المرور مطلوبة');
     }
 
+    // Rate limiting check
+    $identifier = $_SERVER['REMOTE_ADDR'] . ':' . $email;
+    if (RateLimiter::isLocked($identifier)) {
+        $lockoutTime = RateLimiter::getLockoutTime($identifier);
+        throw new Exception('تم تجاوز عدد المحاولات المسموح بها. يرجى المحاولة بعد ' . ceil($lockoutTime / 60) . ' دقيقة');
+    }
+
     // Check if admin table exists, if not create it
     $conn->query("CREATE TABLE IF NOT EXISTS admins (
         id INT PRIMARY KEY AUTO_INCREMENT,
@@ -35,10 +52,14 @@ try {
     )");
 
     // Check if default admin exists, if not create one
+    // SECURITY WARNING: This creates a default admin with weak credentials.
+    // CHANGE THIS IMMEDIATELY AFTER FIRST LOGIN via admin panel or direct database update
     $check_admin = $conn->query("SELECT * FROM admins WHERE email = 'admin@hirafi.ma'");
     if ($check_admin->num_rows === 0) {
         $default_password = password_hash('admin123', PASSWORD_DEFAULT);
-        $conn->query("INSERT INTO admins (email, password, full_name, role) VALUES ('admin@hirafi.ma', '$default_password', 'مدير النظام', 'admin')");
+        $stmt = $conn->prepare("INSERT INTO admins (email, password, full_name, role) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param("ssss", 'admin@hirafi.ma', $default_password, 'مدير النظام', 'admin');
+        $stmt->execute();
     }
 
     $stmt = $conn->prepare("SELECT id, email, password, full_name, role FROM admins WHERE email = ?");
@@ -53,6 +74,9 @@ try {
     $admin = $result->fetch_assoc();
 
     if ($admin['password'] && password_verify($password, $admin['password'])) {
+        // Clear rate limiting on successful login
+        RateLimiter::clearAttempts($identifier);
+        
         $_SESSION['admin_id'] = $admin['id'];
         $_SESSION['admin_name'] = $admin['full_name'];
         $_SESSION['admin_email'] = $admin['email'];
@@ -63,6 +87,8 @@ try {
         $response['message'] = 'تم الدخول بنجاح';
         $response['redirect'] = 'admin_dashboard.html';
     } else {
+        // Record failed attempt
+        RateLimiter::recordFailure($identifier);
         throw new Exception('كلمة المرور غير صحيحة');
     }
 

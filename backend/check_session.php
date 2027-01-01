@@ -5,7 +5,7 @@
 header('Content-Type: application/json; charset=utf-8');
 
 // بدء أو استئناف الجلسة
-session_start();
+require_once __DIR__ . '/session_config.php';
 
 // مصفوفة الرد الافتراضية
 $response = [

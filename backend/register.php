@@ -2,8 +2,6 @@
 header('Content-Type: application/json; charset=utf-8');
 header('Content-Type: application/json');
 
-session_start();
-
 require_once 'config.php';
 
 $response = ['success' => false, 'message' => 'حدث خطأ أثناء التسجيل'];
@@ -64,6 +62,7 @@ function map_experience_to_years($experience_label) {
 }
 
 function ensure_directory($path) {
+    // Fixed: Changed from 0777 to 0755 for better security
     if (!is_dir($path) && !mkdir($path, 0755, true) && !is_dir($path)) {
         throw new Exception('تعذر إنشاء مجلد الرفع');
     }

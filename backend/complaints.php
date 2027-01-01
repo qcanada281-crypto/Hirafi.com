@@ -1,6 +1,5 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
-session_start();
 require_once 'config.php';
 /** @var mysqli $conn */
 
@@ -29,8 +28,16 @@ function push_notif_c($conn, $utype, $uid, $type, $title, $body, $link = '') {
 function apply_penalty($conn, $artisan_id, $severity) {
     $deductions = ['minor'=>5,'medium'=>10,'serious'=>20,'fraud'=>50];
     $deduct = $deductions[$severity] ?? 5;
-    $conn->query("UPDATE craftsmen SET trust_score = GREATEST(0, trust_score - $deduct) WHERE id=$artisan_id LIMIT 1");
-    $conn->query("UPDATE craftsmen SET reputation_score = GREATEST(0, reputation_score - $deduct*0.5) WHERE id=$artisan_id LIMIT 1");
+    
+    // Fixed: Use prepared statements instead of direct variable interpolation
+    $stmt1 = $conn->prepare("UPDATE craftsmen SET trust_score = GREATEST(0, trust_score - ?) WHERE id = ? LIMIT 1");
+    $stmt1->bind_param("ii", $deduct, $artisan_id);
+    $stmt1->execute();
+    
+    $reputation_deduct = $deduct * 0.5;
+    $stmt2 = $conn->prepare("UPDATE craftsmen SET reputation_score = GREATEST(0, reputation_score - ?) WHERE id = ? LIMIT 1");
+    $stmt2->bind_param("di", $reputation_deduct, $artisan_id);
+    $stmt2->execute();
 }
 
 try {

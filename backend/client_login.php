@@ -1,7 +1,18 @@
 <?php
+// Disable error display, log errors instead
+error_reporting(E_ALL);
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
+
 header('Content-Type: application/json; charset=utf-8');
-session_start();
-require_once 'config.php';
+
+try {
+    require_once 'config.php';
+    require_once 'rate_limiter.php';
+} catch (Exception $e) {
+    echo json_encode(['success' => false, 'message' => 'خطأ في تحميل الملفات المطلوبة: ' . $e->getMessage()], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 /** @var mysqli $conn */
 
 $response = ['success' => false, 'message' => 'بيانات الدخول غير صحيحة'];
@@ -18,6 +29,12 @@ try {
 
     if (empty($email) || empty($password)) {
         throw new Exception('البريد الإلكتروني وكلمة المرور مطلوبان');
+    }
+
+    $identifier = $_SERVER['REMOTE_ADDR'] . ':' . $email;
+    if (RateLimiter::isLocked($identifier)) {
+        $minutes = ceil(RateLimiter::getLockoutTime($identifier) / 60);
+        throw new Exception("تم تجاوز عدد المحاولات المسموح بها. يرجى المحاولة بعد $minutes دقيقة");
     }
 
     $stmt = $conn->prepare(
@@ -37,8 +54,12 @@ try {
         throw new Exception('حسابك غير مفعل حالياً.');
     }
     if (!password_verify($password, $client['password'])) {
+        RateLimiter::recordFailure($identifier);
         throw new Exception('كلمة المرور غير صحيحة');
     }
+
+    // Clear rate limiting on successful login
+    RateLimiter::clearAttempts($identifier);
 
     $_SESSION['client_id']    = $client['id'];
     $_SESSION['client_name']  = $client['full_name'];
@@ -46,7 +67,7 @@ try {
     $_SESSION['user_type']    = 'client';
 
     if ($remember) {
-        setcookie('client_remember', bin2hex(random_bytes(32)), time() + (30 * 24 * 3600), '/');
+        issueRememberCookie('client_remember');
     }
 
     $response['success']  = true;

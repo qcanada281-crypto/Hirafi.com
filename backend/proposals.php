@@ -1,6 +1,5 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
-session_start();
 require_once 'config.php';
 
 $user_type  = $_SESSION['user_type'] ?? null;

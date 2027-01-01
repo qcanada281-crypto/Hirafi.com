@@ -12,7 +12,6 @@ if ($id <= 0) {
     exit;
 }
 
-session_start();
 $isLoggedIn = isset($_SESSION['craftsman_id']) || isset($_SESSION['admin_id']);
 
 try {

@@ -1,22 +1,33 @@
 <?php
 // ==================== LOGOUT ====================
 
-session_start();
+require_once __DIR__ . '/session_config.php';
 
 // Destroy session data
 $_SESSION = [];
 
+$params = session_get_cookie_params();
+$expired = [
+    'expires' => time() - 3600,
+    'path' => '/',
+    'secure' => $params['secure'],
+    'httponly' => true,
+    'samesite' => 'Strict',
+];
+
 if (ini_get('session.use_cookies')) {
-    $params = session_get_cookie_params();
-    setcookie(session_name(), '', time() - 3600, $params['path'], $params['domain'], $params['secure'], $params['httponly']);
+    setcookie(session_name(), '', array_replace($expired, [
+        'path' => $params['path'],
+        'domain' => $params['domain'],
+    ]));
 }
 
 session_destroy();
 
-// Delete app remember cookies
-setcookie('craftsman_remember', '', time() - 3600, '/');
-setcookie('craftsmen_remember', '', time() - 3600, '/');
-setcookie('admin_remember', '', time() - 3600, '/');
+// Also clear cookies from older versions of the login pages.
+foreach (['client_remember', 'craftsman_remember', 'craftsmen_remember', 'admin_remember'] as $name) {
+    setcookie($name, '', $expired);
+}
 
 $redirect = '../index.html';
 $isAjax = (

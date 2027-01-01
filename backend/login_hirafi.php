@@ -1,10 +1,20 @@
 ﻿<?php
 // ==================== HIRAFI LOGIN ====================
 
-header('Content-Type: application/json; charset=utf-8');
-session_start();
+// Disable error display, log errors instead
+error_reporting(E_ALL);
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
 
-require_once 'config.php';
+header('Content-Type: application/json; charset=utf-8');
+
+try {
+    require_once 'config.php';
+    require_once 'rate_limiter.php';
+} catch (Exception $e) {
+    echo json_encode(['success' => false, 'message' => 'خطأ في تحميل الملفات المطلوبة: ' . $e->getMessage()], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
 $response = ['success' => false, 'message' => 'بيانات الدخول غير صحيحة'];
 
@@ -30,6 +40,13 @@ try {
 
     if ($email === '' && $craftsmanCode === '') {
         throw new Exception('البريد الإلكتروني أو كود الحرفي مطلوب');
+    }
+
+    // Rate limiting check
+    $identifier = $_SERVER['REMOTE_ADDR'] . ':' . ($email ?: $craftsmanCode);
+    if (RateLimiter::isLocked($identifier)) {
+        $lockoutTime = RateLimiter::getLockoutTime($identifier);
+        throw new Exception('تم تجاوز عدد المحاولات المسموح بها. يرجى المحاولة بعد ' . ceil($lockoutTime / 60) . ' دقيقة');
     }
 
     if ($email !== '' && $craftsmanCode !== '') {
@@ -74,6 +91,9 @@ try {
         throw new Exception('حسابك معطل حالياً. <a href="contact.html" style="text-decoration:underline;color:inherit;font-weight:bold;">تواصل مع الإدارة</a>');
     }
 
+    // Clear rate limiting on successful login
+    RateLimiter::clearAttempts($identifier);
+
     $_SESSION['craftsman_id'] = $craftsman['id'];
     $_SESSION['craftsman_number'] = $craftsman['craftsman_id'];
     $_SESSION['craftsman_name'] = $craftsman['full_name'];
@@ -81,8 +101,7 @@ try {
     $_SESSION['user_type'] = 'craftsman';
 
     if ($remember) {
-        $cookie_token = bin2hex(random_bytes(32));
-        setcookie('craftsman_remember', $cookie_token, time() + (30 * 24 * 60 * 60), '/');
+        issueRememberCookie('craftsman_remember');
     }
 
     $response['success'] = true;

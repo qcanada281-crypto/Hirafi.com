@@ -1,5 +1,4 @@
 <?php
-session_start();
 require_once 'config.php';
 
 if (!isset($_SESSION['admin_id']) || (string)($_SESSION['user_type'] ?? '') !== 'admin') {
@@ -35,7 +34,7 @@ if ($result) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>رسائل الزوار</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous">
     <style>
         body { font-family: "Cairo", sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
         .wrap { max-width: 1200px; margin: 20px auto; padding: 0 14px; }

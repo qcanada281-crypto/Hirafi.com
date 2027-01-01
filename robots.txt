@@ -1,0 +1,24 @@
+# ============================================
+# HIRAFI.MA - Robots.txt
+# ============================================
+
+User-agent: *
+Allow: /
+
+# Block admin areas
+Disallow: /backend/
+Disallow: /admin_login.html
+Disallow: /uploads/
+
+# Block temporary files
+Disallow: /tmp/
+Disallow: /output/
+
+# Block development files
+Disallow: /.cursor/
+Disallow: /.kilo/
+Disallow: /.kilocode/
+Disallow: /.git/
+
+# Sitemap location
+Sitemap: https://hirafi.ma/sitemap.xml
