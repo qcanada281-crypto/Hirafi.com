@@ -744,17 +744,17 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
         <h2 class="section-title">إحصائيات الحرفيين</h2>
         
         <div class="stats-grid">
-            <div class="stat-card" onclick="window.location.href='?filter=all'">
+            <div class="stat-card" role="button" tabindex="0" onclick="window.location.href='?filter=all'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='?filter=all';}">
                 <i class="fas fa-users"></i>
                 <h3><?php echo $total_craftsmen; ?></h3>
                 <p>إجمالي الحرفيين</p>
             </div>
-            <div class="stat-card" onclick="window.location.href='?filter=active'" <?php echo $filter === 'active' ? 'style="border:2px solid #1e40af"' : ''; ?>>
+            <div class="stat-card" role="button" tabindex="0" onclick="window.location.href='?filter=active'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='?filter=active';}" <?php echo $filter === 'active' ? 'style="border:2px solid #1e40af"' : ''; ?>>
                 <i class="fas fa-check-circle"></i>
                 <h3><?php echo $total_artisans; ?></h3>
                 <p>الحرفيين النشطين</p>
             </div>
-            <div class="stat-card" onclick="window.location.href='?filter=pending'" <?php echo $filter === 'pending' ? 'style="border:2px solid #1e40af"' : ''; ?>>
+            <div class="stat-card" role="button" tabindex="0" onclick="window.location.href='?filter=pending'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='?filter=pending';}" <?php echo $filter === 'pending' ? 'style="border:2px solid #1e40af"' : ''; ?>>
                 <i class="fas fa-clock"></i>
                 <h3><?php echo $pending_count; ?></h3>
                 <p>في انتظار التفعيل</p>
@@ -762,7 +762,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
                 <span class="badge"><?php echo $pending_count; ?> جديد</span>
                 <?php endif; ?>
             </div>
-            <div class="stat-card" onclick="window.location.href='?filter=suspended'" <?php echo $filter === 'suspended' ? 'style="border:2px solid #1e40af"' : ''; ?>>
+            <div class="stat-card" role="button" tabindex="0" onclick="window.location.href='?filter=suspended'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='?filter=suspended';}" <?php echo $filter === 'suspended' ? 'style="border:2px solid #1e40af"' : ''; ?>>
                 <i class="fas fa-ban"></i>
                 <h3>
                     <?php 
@@ -779,10 +779,10 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
         <h2 class="section-title">إدارة الحرفيين</h2>
         
         <div class="admin-tabs" style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
-            <button class="admin-tab active" data-section="craftsmen" onclick="showAdminSection('craftsmen')">
+            <button type="button" class="admin-tab active" data-section="craftsmen" onclick="showAdminSection('craftsmen')">
                 <i class="fas fa-users"></i> إدارة الحرفيين
             </button>
-            <button class="admin-tab" data-section="complaints" onclick="showAdminSection('complaints'); loadAdminComplaints();">
+            <button type="button" class="admin-tab" data-section="complaints" onclick="showAdminSection('complaints'); loadAdminComplaints();">
                 <i class="fas fa-exclamation-triangle"></i> الشكاوى والمخالفات
                 <?php if ($pending_complaints_count > 0): ?>
                 <span class="urgent-badge badge-pulse"><?php echo $pending_complaints_count; ?></span>
@@ -853,7 +853,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
                         <td><?php echo date('Y-m-d', strtotime($craftsman['created_at'] ?? '')); ?></td>
                         <td>
                             <div class="actions">
-                                <button class="action-btn" title="تفاصيل" onclick="viewDetails(<?php echo $craftsman['id']; ?>)">
+                                <button type="button" class="action-btn" title="تفاصيل" onclick="viewDetails(<?php echo $craftsman['id']; ?>)">
                                     <i class="fas fa-eye"></i>
                                 </button>
                                 <?php if ($craftsman['status'] === 'pending'): ?>
@@ -916,10 +916,10 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
             <div class="toolbar">
                 <div class="left">
                     <div class="chips" role="tablist">
-                        <button onclick="filterAdminComplaints('all')" class="chip active" id="complaints-filter-all">الكل</button>
-                        <button onclick="filterAdminComplaints('pending')" class="chip" id="complaints-filter-pending">قيد الانتظار</button>
-                        <button onclick="filterAdminComplaints('under_review')" class="chip" id="complaints-filter-under_review">قيد المراجعة</button>
-                        <button onclick="filterAdminComplaints('resolved')" class="chip" id="complaints-filter-resolved">تمت التسوية</button>
+                        <button type="button" onclick="filterAdminComplaints('all')" class="chip active" id="complaints-filter-all">الكل</button>
+                        <button type="button" onclick="filterAdminComplaints('pending')" class="chip" id="complaints-filter-pending">قيد الانتظار</button>
+                        <button type="button" onclick="filterAdminComplaints('under_review')" class="chip" id="complaints-filter-under_review">قيد المراجعة</button>
+                        <button type="button" onclick="filterAdminComplaints('resolved')" class="chip" id="complaints-filter-resolved">تمت التسوية</button>
                     </div>
                 </div>
             </div>
@@ -951,7 +951,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
         <div class="modal-content">
             <div class="modal-header">
                 <h2><i class="fas fa-user"></i> تفاصيل الحرفي</h2>
-                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <button type="button" class="modal-close" onclick="closeModal()">&times;</button>
             </div>
             <div class="modal-body" id="modalBody">
                 <div class="loading-state">
@@ -993,7 +993,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
                 modalBody.innerHTML = `
                     <div class="detail-grid">
                         <div class="detail-item">
-                            <label>رقم الحرفي</label>
+                            <label for="comp-status-select">رقم الحرفي</label>
                             <span>${data.craftsman_id || '-'}</span>
                         </div>
                         <div class="detail-item">
@@ -1219,7 +1219,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
         
         document.getElementById('chatHeader').innerHTML = `
             <span><i class="fas fa-user"></i> ${escapeMessageHtml(userName)}</span>
-            <button onclick="openNewMessage()" style="padding:0.4rem 0.8rem;background:#3b82f6;color:white;border:none;border-radius:5px;cursor:pointer;">
+            <button type="button" onclick="openNewMessage()" style="padding:0.4rem 0.8rem;background:#3b82f6;color:white;border:none;border-radius:5px;cursor:pointer;">
                 <i class="fas fa-plus"></i> رسالة جديدة
             </button>
         `;
@@ -1420,7 +1420,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
                     <span class="badge-saas badge-${c.status}">${statusAr[c.status] || c.status}</span>
                 </td>
                 <td>
-                    <button class="action-btn" onclick="viewComplaintDetails(${c.id})">
+                    <button type="button" class="action-btn" onclick="viewComplaintDetails(${c.id})">
                         <i class="fas fa-eye"></i> التفاصيل والإجراء
                     </button>
                 </td>
@@ -1521,21 +1521,21 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
                             </div>
 
                             <div style="margin-bottom:16px;">
-                                <label style="display:block; font-weight:700; margin-bottom:6px;">ملاحظات الإدارة وقرارها:</label>
+                                <label for="comp-admin-notes" style="display:block; font-weight:700; margin-bottom:6px;">ملاحظات الإدارة وقرارها:</label>
                                 <textarea id="comp-admin-notes" class="btn" style="width:100%; height:90px; text-align:right; resize:none; padding:8px;" placeholder="اكتب مبررات القرار أو رسالة طلب المعلومات للعميل...">${c.admin_notes || ''}</textarea>
-                                <button onclick="saveComplaintStatus(${c.id})" class="btn" style="width:100%; margin-top:8px; background:var(--accent); color:white;">حفظ وتحديث الحالة</button>
+                                <button type="button" onclick="saveComplaintStatus(${c.id})" class="btn" style="width:100%; margin-top:8px; background:var(--accent); color:white;">حفظ وتحديث الحالة</button>
                             </div>
 
                             <div style="border-top:1px solid var(--border); padding-top:16px; margin-top:16px;">
                                 <label style="display:block; font-weight:700; margin-bottom:10px; color:var(--danger);"><i class="fas fa-gavel"></i> الإجراءات العقابية ضد الحرفي:</label>
                                 <p style="font-size:0.82rem; margin-bottom:10px; color:var(--text-muted)">ملاحظة: الإجراء يطبق مباشرة ويعدل نقاط موثوقية الحرفي المعني.</p>
                                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                                    <button onclick="enforcePenalty(${c.id}, ${c.artisan_id}, 'warn')" class="btn btn-reject"><i class="fas fa-exclamation-triangle"></i> توجيه إنذار (-5 نقاط)</button>
-                                    <button onclick="enforcePenalty(${c.id}, ${c.artisan_id}, 'request_explanation')" class="btn"><i class="fas fa-question-circle"></i> طلب توضيح رسمي</button>
-                                    <button onclick="enforcePenalty(${c.id}, ${c.artisan_id}, 'suspend_temp')" class="btn btn-reject"><i class="fas fa-user-slash"></i> إيقاف مؤقت لحسابه</button>
-                                    <button onclick="enforcePenalty(${c.id}, ${c.artisan_id}, 'reduce_visibility')" class="btn"><i class="fas fa-eye-slash"></i> تخفيض الظهور (-15 نقطة)</button>
-                                    <button onclick="enforcePenalty(${c.id}, ${c.artisan_id}, 'remove_badge')" class="btn"><i class="fas fa-ribbon"></i> نزع الشارات والتوثيق</button>
-                                    <button onclick="enforcePenalty(${c.id}, ${c.artisan_id}, 'delete_account')" class="btn btn-reject" style="background:#5c0000;"><i class="fas fa-trash-alt"></i> حذف حسابه نهائياً</button>
+                                    <button type="button" onclick="enforcePenalty(${c.id}, ${c.artisan_id}, 'warn')" class="btn btn-reject"><i class="fas fa-exclamation-triangle"></i> توجيه إنذار (-5 نقاط)</button>
+                                    <button type="button" onclick="enforcePenalty(${c.id}, ${c.artisan_id}, 'request_explanation')" class="btn"><i class="fas fa-question-circle"></i> طلب توضيح رسمي</button>
+                                    <button type="button" onclick="enforcePenalty(${c.id}, ${c.artisan_id}, 'suspend_temp')" class="btn btn-reject"><i class="fas fa-user-slash"></i> إيقاف مؤقت لحسابه</button>
+                                    <button type="button" onclick="enforcePenalty(${c.id}, ${c.artisan_id}, 'reduce_visibility')" class="btn"><i class="fas fa-eye-slash"></i> تخفيض الظهور (-15 نقطة)</button>
+                                    <button type="button" onclick="enforcePenalty(${c.id}, ${c.artisan_id}, 'remove_badge')" class="btn"><i class="fas fa-ribbon"></i> نزع الشارات والتوثيق</button>
+                                    <button type="button" onclick="enforcePenalty(${c.id}, ${c.artisan_id}, 'delete_account')" class="btn btn-reject" style="background:#5c0000;"><i class="fas fa-trash-alt"></i> حذف حسابه نهائياً</button>
                                 </div>
                             </div>
                         </div>
@@ -1606,7 +1606,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_details' && isset($_GET['
         <div class="modal-content" style="max-width: 90%; width: 850px;">
             <div class="modal-header">
                 <h2><i class="fas fa-exclamation-triangle"></i> تفاصيل الشكوى والتحقيق</h2>
-                <button class="modal-close" onclick="closeComplaintModal()">&times;</button>
+                <button type="button" class="modal-close" onclick="closeComplaintModal()">&times;</button>
             </div>
             <div class="modal-body" id="complaint-modal-content-box">
                 <!-- Loaded dynamically -->

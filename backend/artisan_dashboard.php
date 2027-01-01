@@ -991,8 +991,8 @@ if (!in_array($active_section, $allowed_sections, true)) {
                     </a>
                     <div class="badge"><i class="fas fa-star"></i> <?php echo h((string)$display_rating); ?>/5 (<?php echo h((string)$display_reviews); ?> تقييم)</div>
                     <div class="lang-pill-switcher" id="langSwitcher">
-                        <button class="lang-opt" id="btn-fr" onclick="setLang('fr')">🇫🇷 FR</button>
-                        <button class="lang-opt" id="btn-ar" onclick="setLang('ar')">🇲🇦 AR</button>
+                        <button type="button" class="lang-opt" id="btn-fr" onclick="setLang('fr')">🇫🇷 FR</button>
+                        <button type="button" class="lang-opt" id="btn-ar" onclick="setLang('ar')">🇲🇦 AR</button>
                     </div>
                 </div>
             </header>
@@ -1176,7 +1176,7 @@ if (!in_array($active_section, $allowed_sections, true)) {
                                 <div class="avatar-upload-controls">
                                     <input id="avatar_file" name="avatar_file" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
                                     <small>الصيغ المسموحة: JPG, PNG, WEBP, GIF. الحجم الأقصى: 3MB.</small>
-                                    <label class="check-inline"><input type="checkbox" name="remove_avatar" value="1"> حذف الصورة الحالية</label>
+                                    <label for="bio" class="check-inline"><input type="checkbox" name="remove_avatar" value="1"> حذف الصورة الحالية</label>
                                 </div>
                             </div>
                             <details class="manual-avatar">
@@ -1659,7 +1659,7 @@ if (!in_array($active_section, $allowed_sections, true)) {
                                 `;
                             } else {
                                 actionButton = `
-                                    <button onclick="openProposalModal(${job.id})" class="btn pri" style="width:100%;">
+                                    <button type="button" onclick="openProposalModal(${job.id})" class="btn pri" style="width:100%;">
                                         <i class="fas fa-paper-plane"></i> تقديم عرض سعر
                                     </button>
                                 `;
@@ -1742,7 +1742,7 @@ if (!in_array($active_section, $allowed_sections, true)) {
                     let actionHtml = '';
                     if (p.status === 'accepted') {
                         actionHtml = `
-                            <button onclick="openChatFromProposal(${p.request_id}, ${p.id})" class="btn pri" style="font-size:0.8rem; padding:6px 12px;">
+                            <button type="button" onclick="openChatFromProposal(${p.request_id}, ${p.id})" class="btn pri" style="font-size:0.8rem; padding:6px 12px;">
                                 <i class="fas fa-comments"></i> مراسلة العميل
                             </button>
                         `;
@@ -1845,7 +1845,7 @@ if (!in_array($active_section, $allowed_sections, true)) {
             <div style="border-left:1px solid #e2e8f0;display:flex;flex-direction:column;">
                 <div style="padding:1rem;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;">
                     <span style="font-weight:600;">الرسائل</span>
-                    <button onclick="toggleMessages()" style="background:none;border:none;font-size:1.2rem;cursor:pointer;">&times;</button>
+                    <button type="button" onclick="toggleMessages()" style="background:none;border:none;font-size:1.2rem;cursor:pointer;">&times;</button>
                 </div>
                 <div id="conversationsList" style="flex:1;overflow-y:auto;">
                     <div style="padding:1rem;text-align:center;color:#94a3b8;">جاري تحميل المحادثات...</div>
@@ -1866,7 +1866,7 @@ if (!in_array($active_section, $allowed_sections, true)) {
                     </div>
                     <div class="chat-input-row">
                         <input type="text" id="messageInput" placeholder="اكتب رسالتك..." disabled style="flex:1;padding:0.75rem;border:1px solid #e2e8f0;border-radius:8px;">
-                        <button onclick="sendMessage()" id="sendBtn" disabled style="padding:0.75rem 1.5rem;background:#0f766e;color:white;border:none;border-radius:8px;cursor:pointer;">إرسال</button>
+                        <button type="button" onclick="sendMessage()" id="sendBtn" disabled style="padding:0.75rem 1.5rem;background:#0f766e;color:white;border:none;border-radius:8px;cursor:pointer;">إرسال</button>
                     </div>
                 </div>
             </div>
@@ -1911,7 +1911,7 @@ if (!in_array($active_section, $allowed_sections, true)) {
         <div class="modal-content-proposal">
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:18px;">
                 <h3 style="margin:0; font-size:1.2rem; color:var(--brand-strong);"><i class="fas fa-paper-plane"></i> تقديم عرض سعر جديد</h3>
-                <button onclick="closeProposalModal()" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--muted);">&times;</button>
+                <button type="button" onclick="closeProposalModal()" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--muted);">&times;</button>
             </div>
             <form id="proposal-submit-form" onsubmit="submitArtisanProposal(event)" style="display:flex; flex-direction:column; gap:12px; text-align:right;">
                 <input type="hidden" id="proposal-request-id" name="request_id">

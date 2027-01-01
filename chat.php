@@ -643,11 +643,9 @@ function h($v) {
                     <span class="brand-text">⚒ حرفي</span>
                 </div>
                 <div class="icons-group">
-                    <a href="<?php echo $is_client ? 'backend/client_dashboard.php' : 'backend/artisan_dashboard.php'; ?>" style="text-decoration:none;">
-                        <button class="icon-btn" title="العودة للوحة التحكم"><i class="fa-solid fa-arrow-right"></i></button>
-                    </a>
-                    <button class="icon-btn" title="فلترة"><i class="fa-solid fa-filter"></i></button>
-                    <button class="icon-btn" title="قائمة"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                    <a href="<?php echo $is_client ? 'backend/client_dashboard.php' : 'backend/artisan_dashboard.php'; ?>" class="icon-btn" style="text-decoration:none;" title="العودة للوحة التحكم" aria-label="العودة للوحة التحكم"><i class="fa-solid fa-arrow-right"></i></a>
+                    <button type="button" class="icon-btn" title="فلترة" aria-label="فلترة"><i class="fa-solid fa-filter"></i></button>
+                    <button type="button" class="icon-btn" title="قائمة" aria-label="قائمة"><i class="fa-solid fa-ellipsis-vertical"></i></button>
                 </div>
             </div>
 
@@ -692,11 +690,11 @@ function h($v) {
                         <button title="مكالمة فيديو"><i class="fa-solid fa-video"></i></button>
                         <button title="مكالمة صوتية"><i class="fa-solid fa-phone"></i></button>
                         <button title="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
-                        <button id="chat-fullscreen-btn" onclick="toggleFullscreenChat()" title="تكبير/تصغير">
+                        <button type="button" id="chat-fullscreen-btn" onclick="toggleFullscreenChat()" title="تكبير/تصغير">
                             <i class="fa-solid fa-expand"></i><span id="fullscreen-text" style="display:none;"></span>
                         </button>
                         <?php if ($is_client): ?>
-                        <button onclick="openChatComplaintModal()" title="إبلاغ الإدارة" style="color:#F87171;">
+                        <button type="button" onclick="openChatComplaintModal()" title="إبلاغ الإدارة" style="color:#F87171;">
                             <i class="fa-solid fa-triangle-exclamation"></i>
                         </button>
                         <?php endif; ?>
@@ -713,15 +711,15 @@ function h($v) {
 
                 <!-- Input Area -->
                 <div class="input-area">
-                    <button class="btn-icon" title="إيموجي"><i class="fa-regular fa-face-smile"></i></button>
-                    <button class="btn-icon" title="أرفق ملف" onclick="document.getElementById('chat-file-input').click()"><i class="fa-solid fa-paperclip"></i></button>
+                    <button type="button" class="btn-icon" title="إيموجي"><i class="fa-regular fa-face-smile"></i></button>
+                    <button type="button" class="btn-icon" title="أرفق ملف" onclick="document.getElementById('chat-file-input').click()"><i class="fa-solid fa-paperclip"></i></button>
                     <input type="file" id="chat-file-input" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.ppt,.pptx" style="display:none;" onchange="handleFileSend(event)">
-                    <button class="btn-icon" title="إرسال الموقع" onclick="sendLocation()"><i class="fa-solid fa-location-dot"></i></button>
+                    <button type="button" class="btn-icon" title="إرسال الموقع" onclick="sendLocation()"><i class="fa-solid fa-location-dot"></i></button>
 
                     <textarea id="chat-textarea" placeholder="اكتب رسالتك..." oninput="handleTyping()"></textarea>
 
-                    <button class="btn-icon" title="رسالة صوتية"><i class="fa-solid fa-microphone"></i></button>
-                    <button class="btn-icon btn-send" onclick="sendMessage()" title="إرسال">
+                    <button type="button" class="btn-icon" title="رسالة صوتية"><i class="fa-solid fa-microphone"></i></button>
+                    <button type="button" class="btn-icon btn-send" onclick="sendMessage()" title="إرسال">
                         <i class="fa-solid fa-paper-plane"></i>
                     </button>
                 </div>
@@ -738,7 +736,7 @@ function h($v) {
             </h3>
             <div style="display:flex; flex-direction:column; gap:16px;">
                 <div>
-                    <label style="display:block; margin-bottom:8px; font-weight:600; color:#AEBAC1; font-size:0.92rem;">سبب الشكوى:</label>
+                    <label for="chat-comp-type" style="display:block; margin-bottom:8px; font-weight:600; color:#AEBAC1; font-size:0.92rem;">سبب الشكوى:</label>
                     <select id="chat-comp-type" style="width:100%; padding:12px 14px; background:#2A3942; border:none; color:#E9EDEF; border-radius:8px; outline:none; font-family:inherit; font-size:0.95rem;">
                         <option value="no_response">توقف عن الرد والمماطلة</option>
                         <option value="bad_behavior">أسلوب سيء أو شتم</option>
@@ -748,12 +746,12 @@ function h($v) {
                     </select>
                 </div>
                 <div>
-                    <label style="display:block; margin-bottom:8px; font-weight:600; color:#AEBAC1; font-size:0.92rem;">تفاصيل المشكلة:</label>
+                    <label for="chat-comp-desc" style="display:block; margin-bottom:8px; font-weight:600; color:#AEBAC1; font-size:0.92rem;">تفاصيل المشكلة:</label>
                     <textarea id="chat-comp-desc" style="width:100%; height:110px; padding:12px 14px; background:#2A3942; border:none; color:#E9EDEF; border-radius:8px; resize:none; outline:none; font-family:inherit; font-size:0.92rem; line-height:1.6;" placeholder="يرجى كتابة التفاصيل التي حدثت في الدردشة ليتم مراجعتها من قبل المديرين..."></textarea>
                 </div>
                 <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:4px;">
-                    <button onclick="closeChatComplaintModal()" style="padding:11px 20px; border-radius:8px; background:transparent; border:1px solid #AEBAC1; color:#AEBAC1; cursor:pointer; font-family:inherit; font-size:0.92rem;">إلغاء</button>
-                    <button onclick="submitChatComplaint()" style="padding:11px 22px; border-radius:8px; background:#ef4444; border:none; color:white; font-weight:700; cursor:pointer; font-family:inherit; font-size:0.92rem;">إرسال للإدارة الآن</button>
+                    <button type="button" onclick="closeChatComplaintModal()" style="padding:11px 20px; border-radius:8px; background:transparent; border:1px solid #AEBAC1; color:#AEBAC1; cursor:pointer; font-family:inherit; font-size:0.92rem;">إلغاء</button>
+                    <button type="button" onclick="submitChatComplaint()" style="padding:11px 22px; border-radius:8px; background:#ef4444; border:none; color:white; font-weight:700; cursor:pointer; font-family:inherit; font-size:0.92rem;">إرسال للإدارة الآن</button>
                 </div>
             </div>
         </div>
@@ -975,15 +973,15 @@ function h($v) {
         let body = `<p>${escapeHtml(m.content)}</p>`;
         
         if (m.message_type === 'image' && m.file_path) {
-            body = `<img class="media-img" src="${m.file_path}" alt="media" onclick="showPreview(${JSON.stringify(m.file_path)}, 'image', ${JSON.stringify(m.file_name || '')})">`;
+            body = `<button type="button" style="background:none;border:none;padding:0;cursor:pointer;" onclick="showPreview(${JSON.stringify(m.file_path)}, 'image', ${JSON.stringify(m.file_name || '')})"><img class="media-img" src="${m.file_path}" alt="${escapeHtml(m.file_name || 'صورة')}"></button>`;
         } else if (m.message_type === 'video' && m.file_path) {
-            body = `<video class="media-img" controls onclick="showPreview(${JSON.stringify(m.file_path)}, 'video', ${JSON.stringify(m.file_name || '')})" src="${m.file_path}"></video>`;
+            body = `<video class="media-img" controls src="${m.file_path}" ondblclick="showPreview(${JSON.stringify(m.file_path)}, 'video', ${JSON.stringify(m.file_name || '')})"><track kind="captions"></video>`;
         } else if (m.message_type === 'location' && m.latitude) {
             body = `<p><i class="fa-solid fa-location-dot"></i> موقع تم مشاركته:<br><a href="https://maps.google.com/?q=${m.latitude},${m.longitude}" target="_blank" rel="noopener noreferrer" style="color:var(--brand-light)">خرائط جوجل</a></p>`;
         } else if (m.message_type === 'pdf') {
-            body = `<a class="file-preview" href="javascript:void(0);" onclick="showPreview(${JSON.stringify(m.file_path)}, 'pdf', ${JSON.stringify(m.file_name || 'ملف PDF')})"><i class="fa-solid fa-file-pdf"></i><span>${escapeHtml(m.file_name || 'ملف PDF')}</span></a>`;
+            body = `<button type="button" class="file-preview" style="background:none;border:none;cursor:pointer;text-align:inherit;" onclick="showPreview(${JSON.stringify(m.file_path)}, 'pdf', ${JSON.stringify(m.file_name || 'ملف PDF')})"><i class="fa-solid fa-file-pdf"></i><span>${escapeHtml(m.file_name || 'ملف PDF')}</span></button>`;
         } else if (m.message_type === 'document') {
-            body = `<a class="file-preview" href="javascript:void(0);" onclick="showPreview(${JSON.stringify(m.file_path)}, 'document', ${JSON.stringify(m.file_name || 'ملف')})"><i class="fa-solid fa-file-lines"></i><span>${escapeHtml(m.file_name || 'ملف')}</span></a>`;
+            body = `<button type="button" class="file-preview" style="background:none;border:none;cursor:pointer;text-align:inherit;" onclick="showPreview(${JSON.stringify(m.file_path)}, 'document', ${JSON.stringify(m.file_name || 'ملف')})"><i class="fa-solid fa-file-lines"></i><span>${escapeHtml(m.file_name || 'ملف')}</span></button>`;
         }
 
         return `
@@ -1080,7 +1078,7 @@ function h($v) {
     previewModal.id = 'preview-modal';
     previewModal.innerHTML = `
         <div class="preview-modal-content">
-            <button class="preview-modal-close" onclick="closePreview()">×</button>
+            <button type="button" class="preview-modal-close" onclick="closePreview()">×</button>
             <div id="preview-modal-body"></div>
             <div class="preview-modal-caption" id="preview-modal-caption"></div>
         </div>
@@ -1092,11 +1090,11 @@ function h($v) {
         const caption = document.getElementById('preview-modal-caption');
         const safeName = name || '';
         if (type === 'image') {
-            body.innerHTML = `<img src="${url}" alt="${safeName}">`;
+            body.innerHTML = `<img src="${url}" alt="${escapeHtml(safeName || 'معاينة الصورة')}">`;
         } else if (type === 'video') {
-            body.innerHTML = `<video controls autoplay src="${url}"></video>`;
+            body.innerHTML = `<video controls autoplay src="${url}"><track kind="captions"></video>`;
         } else if (type === 'pdf') {
-            body.innerHTML = `<iframe src="${url}" style="width:100%;height:80vh;border:none;"></iframe>`;
+            body.innerHTML = `<iframe title="${escapeHtml(safeName || 'معاينة ملف PDF')}" src="${url}" style="width:100%;height:80vh;border:none;"></iframe>`;
         } else {
             body.innerHTML = `<div style="padding:24px; text-align:center; color:#f8fafc;">
                 <i class="fa-solid fa-file-lines" style="font-size:2rem; margin-bottom:14px;"></i>

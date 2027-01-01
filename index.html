@@ -222,7 +222,7 @@
                 </ul>
 
                 <!-- زر القائمة المتنقلة للهواتف -->
-                <button class="hamburger-menu" id="hamburgerMenu">
+                <button type="button" class="hamburger-menu" id="hamburgerMenu">
                     <span class="hamburger-line"></span>
                     <span class="hamburger-line"></span>
                     <span class="hamburger-line"></span>
@@ -388,7 +388,7 @@
 
                             <!-- زر البحث -->
                             <div class="search-field">
-                                <label>&nbsp;</label>
+                                <label for="pmPrice">&nbsp;</label>
                                 <button type="submit" class="btn btn-primary btn-search" data-i18n="quick_search_btn">
                                     <i class="fas fa-search"></i>
                                     Rechercher maintenant
@@ -1269,7 +1269,7 @@
                             <div class="card-btn-group">
                                 <a href="hirafi_register.html" class="card-btn primary-btn"
                                     data-i18n="mp_btn_creer_compte">Créer un compte</a>
-                                <button onclick="handleArtisanCta()" class="card-btn secondary-btn"
+                                <button type="button" onclick="handleArtisanCta()" class="card-btn secondary-btn"
                                     data-i18n="mp_btn_deja_artisan">Déjà Artisan</button>
                             </div>
                         </div>
@@ -1285,7 +1285,7 @@
                             <div class="card-btn-group">
                                 <a href="client_register.html" class="card-btn primary-btn"
                                     data-i18n="mp_btn_creer_compte">Créer un compte</a>
-                                <button onclick="handleClientCta()" class="card-btn secondary-btn"
+                                <button type="button" onclick="handleClientCta()" class="card-btn secondary-btn"
                                     data-i18n="mp_btn_deja_client">Déjà Client</button>
                             </div>
                         </div>
@@ -1473,22 +1473,22 @@
 <!-- Proposal Modal -->
 <div id="proposalModal" class="premium-modal" style="display:none;">
     <div class="modal-panel">
-        <button class="modal-close" onclick="closeProposalModal()">×</button>
+        <button type="button" class="modal-close" onclick="closeProposalModal()">×</button>
         <h3 id="pmTitle">تقديم عرض</h3>
         <div class="modal-body">
             <input type="hidden" id="pmRequestId">
             <label>السعر المقترح (درهم)</label>
             <input id="pmPrice" type="number" min="0" step="0.01" placeholder="مثال: 350">
-            <label>المدة التقديرية</label>
+            <label for="pmDuration">المدة التقديرية</label>
             <input id="pmDuration" type="text" placeholder="مثال: أسبوعين">
-            <label>التوفر</label>
+            <label for="pmAvailability">التوفر</label>
             <input id="pmAvailability" type="text" placeholder="مثال: متاح بعد 3 أيام">
-            <label>رسالة للعميل (اختياري)</label>
+            <label for="pmMessage">رسالة للعميل (اختياري)</label>
             <textarea id="pmMessage" rows="4" placeholder="اكتب رسالتك هنا..."></textarea>
         </div>
         <div class="modal-footer">
-            <button class="card-btn secondary-btn" onclick="closeProposalModal()">إلغاء</button>
-            <button class="card-btn primary-btn" onclick="submitProposal()">إرسال العرض</button>
+            <button type="button" class="card-btn secondary-btn" onclick="closeProposalModal()">إلغاء</button>
+            <button type="button" class="card-btn primary-btn" onclick="submitProposal()">إرسال العرض</button>
         </div>
     </div>
 </div>
@@ -1516,8 +1516,8 @@ function createJobCard(job) {
         <div class="mp-job-footer">
             <div class="mp-client">${escapeHtml(job.client_name || '')}</div>
             <div class="mp-cta">
-                ${job.my_proposal_id ? '<button class="mp-prop-btn" disabled>عرض مقدم</button>' : '<button class="mp-prop-btn" onclick="openProposal('+job.id+')">تقديم عرض</button>'}
-                <button class="mp-contact-btn" onclick="contactClient(${job.id})">مراسلة</button>
+                ${job.my_proposal_id ? '<button class="mp-prop-btn" disabled>عرض مقدم</button>' : '<button type="button" class="mp-prop-btn" onclick="openProposal('+job.id+')">تقديم عرض</button>'}
+                <button type="button" class="mp-contact-btn" onclick="contactClient(${job.id})">مراسلة</button>
                 <a class="mp-view-btn" href="backend/job_requests.php?action=detail&id=${job.id}">تفاصيل</a>
             </div>
         </div>
@@ -2923,7 +2923,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
         <br>
         <br>
         <!-- زر العودة للأعلى -->
-        <button class="back-to-top" id="backToTop">
+        <button type="button" class="back-to-top" id="backToTop">
             <i class="fas fa-chevron-up"></i>
         </button>
     </footer>
@@ -3233,7 +3233,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
         <div class="premium-modal">
             <div class="pm-header">
                 <h3 data-i18n="modal_artisan_space">Espace Artisan</h3>
-                <button class="pm-close" onclick="closeModal('artisanOverlay')"><i class="fas fa-times"></i></button>
+                <button type="button" class="pm-close" onclick="closeModal('artisanOverlay')"><i class="fas fa-times"></i></button>
             </div>
             <div class="pm-body">
                 <!-- Artisan Login Alert -->
@@ -3265,7 +3265,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
         <div class="premium-modal">
             <div class="pm-header">
                 <h3 data-i18n="modal_client_space">Espace Client</h3>
-                <button class="pm-close" onclick="closeModal('clientOverlay')"><i class="fas fa-times"></i></button>
+                <button type="button" class="pm-close" onclick="closeModal('clientOverlay')"><i class="fas fa-times"></i></button>
             </div>
             <div class="pm-body">
                 <!-- Client Login Alert -->

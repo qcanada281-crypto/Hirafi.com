@@ -907,7 +907,7 @@ $back_url = $is_admin ? 'admin_dashboard.php' : 'artisan_dashboard.php';
                 <div class="side-head">
                     <div class="side-title">
                         <h2>المحادثات</h2>
-                        <button title="توسيع الشاشة" id="fullscreenBtn" onclick="toggleFullscreen()"><i class="fas fa-expand"></i></button>
+                        <button type="button" title="توسيع الشاشة" id="fullscreenBtn" onclick="toggleFullscreen()"><i class="fas fa-expand"></i></button>
                     </div>
                     <div class="search-wrap">
                         <i class="fas fa-search"></i>
@@ -1013,7 +1013,7 @@ $back_url = $is_admin ? 'admin_dashboard.php' : 'artisan_dashboard.php';
                         <button><i class="fas fa-user"></i> عرض الملف الشخصي</button>
                         <button><i class="fas fa-file-export"></i> تصدير المحادثة</button>
                         <button><i class="fas fa-thumbtack"></i> تثبيت المحادثة</button>
-                        <button class="danger" onclick="deleteConversation()"><i class="fas fa-trash"></i> حذف المحادثة</button>
+                        <button type="button" class="danger" onclick="deleteConversation()"><i class="fas fa-trash"></i> حذف المحادثة</button>
                     </div>
                 </div>
             </aside>

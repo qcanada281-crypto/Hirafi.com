@@ -633,32 +633,32 @@ if ($display_avatar === '') {
                 <form id="request-form">
                     <div class="form-grid">
                         <div class="fg">
-                            <label>عنوان الطلب *</label>
+                            <label for="req-title">عنوان الطلب *</label>
                             <input type="text" id="req-title" placeholder="مثال: ترميم مطبخ أو صباغة منزل" required>
                         </div>
                         <div class="fg">
-                            <label>الفئة *</label>
+                            <label for="req-category">الفئة *</label>
                             <select id="req-category" required>
                                 <option value="">اختر الفئة</option>
                             </select>
                         </div>
                         <div class="fg">
-                            <label>المدينة *</label>
+                            <label for="req-city">المدينة *</label>
                             <select id="req-city" required>
                                 <option value="">اختر المدينة</option>
                             </select>
                             <input type="text" id="req-city-manual" placeholder="أدخل اسم المدينة يدوياً" style="display:none; margin-top:8px;" class="input">
                         </div>
                         <div class="fg">
-                            <label>الحي</label>
+                            <label for="req-neighborhood">الحي</label>
                             <input type="text" id="req-neighborhood" placeholder="مثال: المعاريف">
                         </div>
                         <div class="fg">
-                            <label>الميزانية التقريبية (درهم)</label>
+                            <label for="req-budget">الميزانية التقريبية (درهم)</label>
                             <input type="number" id="req-budget" placeholder="مثال: 5000">
                         </div>
                         <div class="fg">
-                            <label>درجة الاستعجال *</label>
+                            <label for="req-urgency">درجة الاستعجال *</label>
                             <select id="req-urgency" required>
                                 <option value="medium">عادي</option>
                                 <option value="high">مستعجل</option>
@@ -667,11 +667,11 @@ if ($display_avatar === '') {
                             </select>
                         </div>
                         <div class="fg full">
-                            <label>التاريخ المطلوب</label>
+                            <label for="req-date">التاريخ المطلوب</label>
                             <input type="date" id="req-date">
                         </div>
                         <div class="fg full">
-                            <label>تفاصيل الطلب *</label>
+                            <label for="req-desc">تفاصيل الطلب *</label>
                             <textarea id="req-desc" placeholder="صف ما تحتاجه بالتفصيل لتساعدنا في توجيه العرض إلى الحرفي المناسب..." required></textarea>
                         </div>
                     </div>
@@ -697,13 +697,13 @@ if ($display_avatar === '') {
                 <form id="complaint-form">
                     <div class="form-grid">
                         <div class="fg">
-                            <label data-i18n="client_comp_artisan">اختر الحرفي الذي تعاملت معه *</label>
+                            <label for="comp-artisan" data-i18n="client_comp_artisan">اختر الحرفي الذي تعاملت معه *</label>
                             <select id="comp-artisan" required>
                                 <option value="">جاري تحميل قائمة الحرفيين...</option>
                             </select>
                         </div>
                         <div class="fg">
-                            <label data-i18n="client_comp_type">نوع المخالفة *</label>
+                            <label for="comp-type" data-i18n="client_comp_type">نوع المخالفة *</label>
                             <select id="comp-type" required>
                                 <option value="poor_quality" data-i18n="client_violation_poor">جودة عمل منخفضة أو سيئة</option>
                                 <option value="late_work" data-i18n="client_violation_late">تأخير كبير وغير مبرر في تسليم العمل</option>
@@ -716,19 +716,19 @@ if ($display_avatar === '') {
                             </select>
                         </div>
                         <div class="fg">
-                            <label data-i18n="client_comp_date">تاريخ الواقعة *</label>
+                            <label for="comp-date" data-i18n="client_comp_date">تاريخ الواقعة *</label>
                             <input type="date" id="comp-date" required>
                         </div>
                         <div class="fg">
-                            <label data-i18n="client_comp_damage">مبلغ الخسارة التقديري بالدرهم (اختياري)</label>
+                            <label for="comp-damage" data-i18n="client_comp_damage">مبلغ الخسارة التقديري بالدرهم (اختياري)</label>
                             <input type="number" id="comp-damage" placeholder="إن وجد">
                         </div>
                         <div class="fg full">
-                            <label data-i18n="client_comp_desc">تاريخ وتفاصيل المشكلة بالكامل *</label>
+                            <label for="comp-desc" data-i18n="client_comp_desc">تاريخ وتفاصيل المشكلة بالكامل *</label>
                             <textarea id="comp-desc" placeholder="توضيح كامل للخلل وتفاصيل الاتفاق مع الحرفي لمساعدتنا في معالجة الشكوى..." required></textarea>
                         </div>
                         <div class="fg full">
-                            <label data-i18n="client_comp_evidence">أرفق أدلة مادية أو صور فوتوغرافية أو مستندات</label>
+                            <label for="comp-evidence" data-i18n="client_comp_evidence">أرفق أدلة مادية أو صور فوتوغرافية أو مستندات</label>
                             <input type="file" id="comp-evidence" multiple accept="image/*,video/*,.pdf">
                         </div>
                     </div>
@@ -755,26 +755,26 @@ if ($display_avatar === '') {
                             <img id="prof-avatar-preview" src="<?php echo h($display_avatar); ?>" alt="avatar preview" style="width:110px;height:110px;object-fit:cover;border-radius:999px;border:1px solid var(--border);margin:0 auto 12px;">
                         </div>
                         <div class="fg">
-                            <label>الاسم الكامل *</label>
+                            <label for="prof-name">الاسم الكامل *</label>
                             <input type="text" id="prof-name" value="<?php echo h($display_name); ?>" required>
                         </div>
                         <div class="fg">
-                            <label>البريد الإلكتروني</label>
+                            <label for="prof-email">البريد الإلكتروني</label>
                             <input type="email" id="prof-email" value="<?php echo h($display_email); ?>" readonly>
                         </div>
                         <div class="fg">
-                            <label>تغيير رقم الهاتف *</label>
+                            <label for="prof-phone">تغيير رقم الهاتف *</label>
                             <input type="text" id="prof-phone" value="<?php echo h($client['phone'] ?? ''); ?>" required>
                         </div>
                         <div class="fg">
-                            <label>المدينة *</label>
+                            <label for="prof-city">المدينة *</label>
                             <select id="prof-city" required>
                                 <option value="">اختر المدينة</option>
                             </select>
                             <input type="text" id="prof-city-manual" placeholder="أدخل اسم المدينة يدوياً" style="display:none; margin-top:8px;" class="input">
                         </div>
                         <div class="fg full">
-                            <label>تحديث الصورة الشخصية</label>
+                            <label for="prof-avatar">تحديث الصورة الشخصية</label>
                             <input type="file" id="prof-avatar" accept="image/*">
                         </div>
                     </div>
@@ -1064,7 +1064,7 @@ if ($display_avatar === '') {
 <!-- Proposals modal and client requests management -->
 <div id="clientProposalsModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;padding:28px;">
     <div style="max-width:920px;width:100%;background:linear-gradient(180deg, rgba(15,23,42,0.96), rgba(2,6,23,0.96));border:1px solid var(--border);border-radius:12px;padding:20px;position:relative;">
-        <button onclick="closeClientProposals()" style="position:absolute;top:12px;left:12px;background:transparent;border:none;color:var(--muted);font-size:22px;">×</button>
+        <button type="button" onclick="closeClientProposals()" style="position:absolute;top:12px;left:12px;background:transparent;border:none;color:var(--muted);font-size:22px;">×</button>
         <h3 id="clientProposalsTitle" style="margin-bottom:12px;font-weight:800;">العروض على الطلب</h3>
         <div id="clientProposalsList" style="max-height:60vh;overflow:auto;padding-right:6px;">جارٍ التحميل...</div>
     </div>
@@ -1104,9 +1104,9 @@ if ($display_avatar === '') {
                     <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
                         <div class="status-badge ${escapeMessageHtml(r.status||'')}">${escapeMessageHtml(r.status||'')}</div>
                         <div style="display:flex;gap:8px;margin-top:8px;">
-                            <button class="btn btn-muted" onclick="openProposals(${r.id})">عرض العروض (${r.proposal_count||0})</button>
-                            <button class="btn" onclick="cloneToPublish(${r.id})">نسخ/تعديل</button>
-                            <button class="btn btn-muted" onclick="cancelRequest(${r.id})">إلغاء الطلب</button>
+                            <button type="button" class="btn btn-muted" onclick="openProposals(${r.id})">عرض العروض (${r.proposal_count||0})</button>
+                            <button type="button" class="btn" onclick="cloneToPublish(${r.id})">نسخ/تعديل</button>
+                            <button type="button" class="btn btn-muted" onclick="cancelRequest(${r.id})">إلغاء الطلب</button>
                         </div>
                     </div>
                 `;
@@ -1148,15 +1148,15 @@ if ($display_avatar === '') {
                         <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
                             ${p.status==='accepted' ? 
                                 '<span class="status-badge in_progress">مقبول</span>' +
-                                (p.conversation_id ? '<button class="btn" style="background:#3b82f6;margin-top:8px;" onclick="window.location.href=\'../chat.php?conv=' + p.conversation_id + '\'"><i class="fa-solid fa-comments"></i> المحادثة</button>' : '')
+                                (p.conversation_id ? '<button type="button" class="btn" style="background:#3b82f6;margin-top:8px;" onclick="window.location.href=\'../chat.php?conv=' + p.conversation_id + '\'"><i class="fa-solid fa-comments"></i> المحادثة</button>' : '')
                              : p.status==='rejected' ? 
                                 '<span class="status-badge canceled">مرفوض</span>'
                              : 
-                                `<button class="btn" style="background:#3b82f6;" onclick="contactArtisan(${p.id})"><i class="fa-solid fa-message"></i> مراسلة</button>
-                                 <button class="btn btn-accent" onclick="acceptProposal(${p.id},${requestId})"><i class="fa-solid fa-check"></i> قبول العرض</button>
-                                 <button class="btn btn-muted" onclick="rejectProposal(${p.id},${requestId})"><i class="fa-solid fa-xmark"></i> رفض</button>`
+                                `<button type="button" class="btn" style="background:#3b82f6;" onclick="contactArtisan(${p.id})"><i class="fa-solid fa-message"></i> مراسلة</button>
+                                 <button type="button" class="btn btn-accent" onclick="acceptProposal(${p.id},${requestId})"><i class="fa-solid fa-check"></i> قبول العرض</button>
+                                 <button type="button" class="btn btn-muted" onclick="rejectProposal(${p.id},${requestId})"><i class="fa-solid fa-xmark"></i> رفض</button>`
                             }
-                            <button class="btn btn-muted" onclick="toggleFavorite(${p.id}, this)">${p.status==='favorite'?'إزالة من المفضلة':'إضافة للمفضلة'}</button>
+                            <button type="button" class="btn btn-muted" onclick="toggleFavorite(${p.id}, this)">${p.status==='favorite'?'إزالة من المفضلة':'إضافة للمفضلة'}</button>
                         </div>
                     </div>
                 `;

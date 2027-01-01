@@ -217,10 +217,10 @@ function h($val) {
         <div class="nav-actions">
             <span style="font-size: 0.9rem; font-weight: 600; opacity: 0.8;"><span data-i18n="am_welcome">Bonjour, </span><?= h($craftsman_name) ?></span>
             <a href="artisan_dashboard.php" class="btn-dash"><i class="fas fa-columns"></i> <span data-i18n="am_dashboard">Mon Tableau de bord</span></a>
-            <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span data-i18n="am_logout">Déconnexion</span></button>
+            <button type="button" class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span data-i18n="am_logout">Déconnexion</span></button>
             <div class="lang-pill-switcher">
-                <button class="lang-opt" id="btn-fr" onclick="setLang('fr')">🇫🇷 FR</button>
-                <button class="lang-opt" id="btn-ar" onclick="setLang('ar')">🇲🇦 AR</button>
+                <button type="button" class="lang-opt" id="btn-fr" onclick="setLang('fr')">🇫🇷 FR</button>
+                <button type="button" class="lang-opt" id="btn-ar" onclick="setLang('ar')">🇲🇦 AR</button>
             </div>
         </div>
     </nav>
